@@ -24,8 +24,8 @@ const offers = [
     key: "founders",
     tag: "For founders",
     title: "A technical co-founder for your product.",
-    text: "I join you as technical co-founder and we start a new company for the product. I stay for the long run and own the product, so you can focus on customers and sales.",
-    points: ["I build at my cost, or you pay part for a smaller stake", "Someone besides you already has the problem", "At most 3 founders at a time"],
+    text: "I join you as technical co-founder and we start a new company for the product. I stay for the long run and look after the product, so you can focus on customers and sales.",
+    points: ["I build at my cost, or you pay part for a smaller stake", "The code, data and accounts belong to the company, not to me", "At most 3 founders at a time"],
     cta: { text: "See the founder offer", href: `${base}fondatori` },
   },
   {
@@ -38,23 +38,44 @@ const offers = [
   },
 ];
 
+const proof = [
+  { name: "verified.eu", text: "Delivery PM, 5+ years. B2B platform acquired for €31M.", href: "https://www.verified.eu/", cta: "Visit site" },
+  { name: "Carvuu", text: "Social app for car owners. Idea to production in 2 months.", href: "https://carvuu.com", cta: "Visit site" },
+  { name: "AcoMag", text: "Online shop. First version live in under a month, running 2+ years.", href: "https://acomag.ro", cta: "Visit site" },
+  { name: "Kutaway", text: "A living map of a software product, for teams and their clients. Live since November.", href: "https://app.kutaway.com", cta: "Visit site" },
+];
+
 // Get all unique tags from posts
 const allTags = [...new Set(allPosts.flatMap((post) => post.data.tags || []))].slice(0, 5);
 ---
 
 <Layout title="Mirkea | PM by trade. Builder by choice." wide>
   <Section>
-    <SectionHeading
-      title="PM by trade."
-      title2="Builder by choice."
-      lead="10 years in product, 20 in tech. Now I'm starting over - building a B2C product from idea to launch, in public. Everything I learn ends up here."
-      size="display"
-      as="h1"
-    >
-      <div class="mt-10 flex justify-center">
-        <Button href={`${base}about`} size="lg" icon="arrow-right">More about me</Button>
+    <div class="rise grid items-center gap-10 md:grid-cols-[3fr_2fr] md:gap-16">
+      <div class="order-2 text-center md:order-1 md:text-left">
+        <p class="eyebrow mb-4">Mircea Braescu · Bucharest · Startup Wise Guys Founders Club</p>
+        <h1 class="display !text-[clamp(2.6rem,6vw,5rem)]"><span class="block">PM by trade.</span><span class="tone-2 block">Builder by choice.</span></h1>
+        <p class="lead mt-6 max-w-xl max-md:mx-auto">I help founders launch their product: I join as technical co-founder and build it with you, from the first screen to paying users. 10 years in product, 20 in software.</p>
+        <div class="mt-10 flex flex-col items-center gap-4 sm:flex-row md:justify-start sm:justify-center">
+          <Button href="#work" size="lg" icon="arrow-right">Work with me</Button>
+          <a href={`${base}about`} class="link-more">More about me <Icon name="chevron-right" /></a>
+        </div>
       </div>
-    </SectionHeading>
+      <div class="order-1 md:order-2">
+        <div class="mx-auto aspect-square w-full max-w-[200px] overflow-hidden rounded-card bg-surface sm:max-w-[280px] md:max-w-none">
+          <img src="/profile.webp" alt="Mircea Braescu" class="h-full w-full object-cover" loading="eager" />
+        </div>
+      </div>
+    </div>
+    <div class="rise mt-16 grid gap-4 grid-cols-2 lg:grid-cols-4">
+      {proof.map((p) => (
+        <div class="card flex flex-col !py-6">
+          <p class="heading !text-xl">{p.name}</p>
+          <p class="caption mt-1">{p.text}</p>
+          {p.href && <a href={p.href} target="_blank" rel="noopener" data-umami-event="home-proof" data-umami-event-project={p.name} class="link-more mt-auto pt-3">{p.cta} <Icon name="chevron-right" /></a>}
+        </div>
+      ))}
+    </div>
   </Section>
 
   <Section id="work" tone="surface" data-track-view="home-offers">
