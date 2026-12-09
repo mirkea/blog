@@ -1028,11 +1028,14 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
 
     // Someone who leaves mid-question still reaches him: the request goes out as it is.
     // The open question goes with it, with whatever they typed so far.
+    // A later pagehide with nothing new sends nothing; coming back and answering still sends the full answer.
+    let beaconed = "";
     window.addEventListener("pagehide", () => {
       if (!pending || inFlight || !form.dataset.endpoint) return;
       const attempt = [...followups, { q: fuQuestion.textContent || "", a: currentAnswer() }];
       const body = JSON.stringify({ ...collect(), followups: attempt, skip_check: true });
-      navigator.sendBeacon?.(form.dataset.endpoint, new Blob([body], { type: "text/plain" }));
+      if (body === beaconed) return;
+      if (navigator.sendBeacon?.(form.dataset.endpoint, new Blob([body], { type: "text/plain" }))) beaconed = body;
     });
 
     skip.addEventListener("click", () => {
