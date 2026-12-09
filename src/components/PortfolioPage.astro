@@ -12,7 +12,8 @@ interface Props {
 }
 const { lang } = Astro.props;
 const base = import.meta.env.BASE_URL;
-const calLink = "braescu-mircea/15min";
+// Google Calendar booking page, 20 minutes.
+const bookingUrl = "https://calendar.app.google/iiocAHprPzUhL2Ti8";
 const phone = { href: "+40741141095", ro: "0741 141 095", en: "+40 741 141 095" };
 
 type Project = {
@@ -70,8 +71,8 @@ const ui = {
     close: "Inchide",
     ctaTitle: "Ai o idee sau o problema in firma?",
     ctaFit: "Lucrez cel mai bine cu fondatori care au o idee de business si interes din piata si cauta pe cineva sa le construiasca produsul. Si cu cei care si-au facut singuri o prima versiune cu AI si vor sa o duca la un produs gata de productie.",
-    ctaText: "Spune-mi de ce ai nevoie. In 15 minute vedem impreuna daca si cum te pot ajuta.",
-    ctaCal: "Programeaza 15 minute",
+    ctaText: "Spune-mi de ce ai nevoie. In 20 de minute vedem impreuna daca si cum te pot ajuta.",
+    ctaCal: "Programeaza 20 de minute",
     beforeTitle: "Inainte, in echipa Code11 (2008-2026)",
     beforeLead: "18 ani intr-un studio de produs nordic, intr-o echipa de circa 25 de oameni. Am lucrat acolo la zeci de proiecte; mai jos sunt doar trei exemple.",
     before: [
@@ -116,8 +117,8 @@ const ui = {
     close: "Close",
     ctaTitle: "Have an idea or a problem in your business?",
     ctaFit: "I work best with founders who have a business idea and market pull and need someone to build the product. And with people who vibe-coded a first version with AI and want to turn it into a production-ready product.",
-    ctaText: "Tell me what you need. In a 15-minute call we see whether and how I can help.",
-    ctaCal: "Book 15 minutes",
+    ctaText: "Tell me what you need. In a 20-minute call we see whether and how I can help.",
+    ctaCal: "Book 20 minutes",
     beforeTitle: "Before: with the Code11 team (2008-2026)",
     beforeLead: "18 years at a Nordic product studio, in a team of about 25 people. I worked on dozens of projects there; here are just three examples.",
     before: [
@@ -363,7 +364,7 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
             <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
               <a href={`tel:${phone.href}`} data-umami-event="portfolio-call-top" class="btn btn-primary"><Icon name="phone" />{ui.call}: {ui.ctaPhone}</a>
               <a href={`https://wa.me/${phone.href.slice(1)}`} target="_blank" rel="noopener" data-umami-event="portfolio-whatsapp-top" class="btn btn-secondary"><Icon name="message" />{ui.ctaWa}</a>
-              <a href={`https://cal.com/${calLink}`} target="_blank" rel="noopener" data-umami-event="portfolio-cal-top" class="btn btn-secondary"><Icon name="calendar" />{ui.ctaCal}</a>
+              <a href={bookingUrl} target="_blank" rel="noopener" data-umami-event="portfolio-cal-top" class="btn btn-secondary"><Icon name="calendar" />{ui.ctaCal}</a>
             </div>
             <a href="https://www.linkedin.com/in/mircea-braescu/" target="_blank" rel="noopener" class="link-underline mt-4 inline-flex items-center gap-1.5 text-sm font-medium">{ui.linkedin}<Icon name="arrow-up-right" class="size-4" /></a>
             <p class="label mt-8">{ui.fitTitle}</p>
@@ -557,7 +558,7 @@ const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "");
             <p class="lead mt-4">{ui.ctaText}</p>
           </div>
           <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href={`https://cal.com/${calLink}`} target="_blank" rel="noopener" data-umami-event="portfolio-cal" class="btn btn-invert btn-lg"><Icon name="calendar" />{ui.ctaCal}</a>
+            <a href={bookingUrl} target="_blank" rel="noopener" data-umami-event="portfolio-cal" class="btn btn-invert btn-lg"><Icon name="calendar" />{ui.ctaCal}</a>
             <a href={`tel:${phone.href}`} data-umami-event="portfolio-call" class="btn btn-secondary btn-lg"><Icon name="phone" />{ui.ctaPhone}</a>
             <a href={`https://wa.me/${phone.href.slice(1)}`} target="_blank" rel="noopener" data-umami-event="portfolio-whatsapp" class="btn btn-secondary btn-lg"><Icon name="message" />{ui.ctaWa}</a>
           </div>
