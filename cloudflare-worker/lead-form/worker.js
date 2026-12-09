@@ -58,11 +58,11 @@ const CLEAR_WORDS = 12;
 const FIXED_BELOW_WORDS = 4;
 const FIXED = {
   ro: {
-    question: "Ce v-a adus aici, pe scurt?",
+    question: "Ce anume vreti sa rezolvati, intr-o propozitie?",
     options: ["O problema in firma", "Automatizez munca repetitiva", "O aplicatie web sau mobila", "Explorez o idee"],
   },
   en: {
-    question: "What brings you here, in a few words?",
+    question: "What exactly do you want to solve, in one sentence?",
     options: ["A problem in the business", "Automating repetitive work", "A web or mobile app", "Exploring an idea"],
   },
 };
@@ -99,8 +99,7 @@ You get the request and any follow-up answers so far. Decide:
 Rules: one question only, no preamble, no praise, no selling, no prices, never ask for data you already have (name, phone, company). Write in the page language: Romanian without diacritics, using the formal "dumneavoastra" register (verbs like "aveti", "vreti"), or English. "summary": one sentence in English for Mircea saying what they need so far, or "Unclear" if nothing is known.
 
 Examples (Romanian page):
-- Nothing picked, message empty -> ask: "Ce v-a adus aici, pe scurt?" options ["O problema in firma", "Automatizez munca repetitiva", "O aplicatie web sau mobila", "Explorez o idee"]
-- Picked "Nu stiu inca", message empty -> ask: "Ce ati vrea sa se schimbe in firma, pe scurt?" with the same kind of options
+- Picked "AI in firma", message "vreau AI" -> ask: "La ce anume in firma v-ar ajuta AI-ul, ce faceti azi de mana?" options ["Oferte si facturi", "Programari", "Raspunsuri la clienti", "Rapoarte"]
 - "o aplicatie" -> ask: "Pentru ce ar folosi firma aplicatia, ce faceti azi de mana?" options []
 - "automatizare facturi" -> ask: "Cum arata azi facturarea la voi si cat timp va ia pe saptamana?" options []
 - After one answer "O problema in firma", nothing else -> ask: "Ce problema anume, intr-o propozitie?" options []
@@ -114,7 +113,7 @@ function leadText(lead, followups) {
     .join("\n");
   return `<page_language>${lead.lang === "en" ? "English" : "Romanian"}</page_language>
 <company>${field("company")}</company>
-<interested_in>${field("interest") || "(not picked)"}</interested_in>
+<interested_in>${field("interest")}</interested_in>
 <wants_to_solve>${field("message") || "(empty)"}</wants_to_solve>
 <calculator>${lead.hours_per_week && lead.hours_per_week !== "default" ? `${field("hours_per_week")} hours a week at ${field("hourly_cost")}` : "(not used)"}</calculator>
 ${answers}
@@ -205,7 +204,15 @@ export default {
     // Free-call requests (/servicii). A detailed message goes straight out; otherwise Claude may ask
     // one short question, two at most, before he calls back.
     const words = String(lead.message || "").trim().split(/\s+/).filter(Boolean).length;
-    if (lead.skip_check || followups.length >= MAX_FOLLOWUPS || (followups.length === 0 && words >= CLEAR_WORDS)) {
+    // No empty requests: a pick and a few words about the problem (the page checks this too).
+    // Checked on the first send only: by a follow-up the request is already in his inbox, and a
+    // page-leave beacon must still deliver the answer even if the problem text was shortened.
+    if (followups.length === 0 && (!lead.interest || words < 3)) {
+      return new Response("Interest and a few words about the problem are required", { status: 400, headers });
+    }
+    // "Just exploring" with a few words is enough: no questions.
+    const exploring = /^(doar explorez|just exploring)$/i.test(String(lead.interest).trim());
+    if (lead.skip_check || exploring || followups.length >= MAX_FOLLOWUPS || (followups.length === 0 && words >= CLEAR_WORDS)) {
       // The answers email still gets a fresh one-line summary of the need.
       const final = followups.length ? await checkLead(lead, followups, env) : null;
       const label = followups.length ? "Follow-up answered" : "New free-call request";
