@@ -175,7 +175,7 @@ const copy = {
       phone: "Telefon",
       email: "Email",
       interest: "Ce va intereseaza",
-      interestOptions: ["AI in firma", "O aplicatie web sau mobila", "Nu stiu inca"],
+      interestOptions: ["AI in firma", "O aplicatie web sau mobila", "Doar explorez"],
       message: "Ce vreti sa rezolvati?",
       messagePlaceholder: "De exemplu: pierdem mult timp cu programarile la telefon",
     },
@@ -183,7 +183,6 @@ const copy = {
     fuLabel: "O intrebare scurta, ca sa ma pregatesc de apel",
     fuPlaceholder: "Raspundeti pe scurt",
     fuSend: "Trimite raspunsul",
-    fuSkip: "Trimite fara raspuns",
     safety:
       "Lucrez din Bucuresti, in UE, conform GDPR. Codul, datele si conturile sunt pe numele firmei voastre, iar daca eu nu mai sunt disponibil, aveti tot ce ii trebuie altui programator ca sa continue. Facturez prin MIRKEA INTERACTIVE S.R.L., CUI 50876040.",
     consent: "Folosesc datele doar ca sa va contactez despre aceasta cerere.",
@@ -193,6 +192,7 @@ const copy = {
     success: "Multumesc! Va sun in cel mult o zi lucratoare. Daca vreti sa adaugati ceva, scrieti-mi la contact@mirkea.com.",
     error: "Nu s-a putut trimite. Scrieti-mi direct la contact@mirkea.com.",
     emailError: "Verificati adresa de email, de exemplu nume@firma.ro.",
+    messageError: "Scrieti pe scurt ce vreti sa rezolvati, in cateva cuvinte.",
     mailSubject: "Apel gratuit",
     footerRights: "Toate drepturile rezervate.",
   },
@@ -355,7 +355,7 @@ const copy = {
       phone: "Phone",
       email: "Email",
       interest: "What are you interested in",
-      interestOptions: ["AI in my business", "A web or mobile app", "Not sure yet"],
+      interestOptions: ["AI in my business", "A web or mobile app", "Just exploring"],
       message: "What do you want to solve?",
       messagePlaceholder: "For example: we lose a lot of time booking appointments by phone",
     },
@@ -363,7 +363,6 @@ const copy = {
     fuLabel: "One short question, so I come prepared to the call",
     fuPlaceholder: "A short answer is fine",
     fuSend: "Send answer",
-    fuSkip: "Send without answering",
     safety:
       "I work from Bucharest, in the EU, under GDPR, 2 hours ahead of the UK. Code, data and accounts are in your company's name, and if I'm ever unavailable you have everything another developer needs to carry on. Invoiced by MIRKEA INTERACTIVE S.R.L., Romania, company ID 50876040.",
     consent: "I use your details only to contact you about this request.",
@@ -373,6 +372,7 @@ const copy = {
     success: "Thank you! I'll call you within one working day. If you want to add anything, write to contact@mirkea.com.",
     error: "It couldn't be sent. Write to me directly at contact@mirkea.com.",
     emailError: "Check the email address, for example name@company.com.",
+    messageError: "Write in a few words what you want to solve.",
     mailSubject: "Free call",
     footerRights: "All rights reserved.",
   },
@@ -653,6 +653,7 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
               data-success={copy.success}
               data-error={copy.error}
               data-email-error={copy.emailError}
+              data-message-error={copy.messageError}
               data-mail-subject={copy.mailSubject}
               novalidate
             >
@@ -667,12 +668,12 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
               <fieldset class="field sm:col-span-2">
                 <legend class="label mb-2">{copy.fields.interest}</legend>
                 <div class="options">
-                  {copy.fields.interestOptions.map((option) => <label class="option"><input type="radio" name="interest" value={option} />{option}</label>)}
+                  {copy.fields.interestOptions.map((option) => <label class="option"><input type="radio" name="interest" value={option} required />{option}</label>)}
                 </div>
               </fieldset>
               <div class="field sm:col-span-2">
                 <label for="lead-message" class="label">{copy.fields.message}</label>
-                <textarea id="lead-message" name="message" rows="3" placeholder={copy.fields.messagePlaceholder} class="textarea"></textarea>
+                <textarea id="lead-message" name="message" rows="3" required placeholder={copy.fields.messagePlaceholder} class="textarea"></textarea>
               </div>
               <details class="disclosure disclosure-inline sm:col-span-2">
                 <summary><Icon name="add-circle" />{copy.moreDetails}</summary>
@@ -703,7 +704,6 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
               </div>
               <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center">
                 <button type="submit" id="lead-submit" data-label-fu={copy.fuSend} class="btn btn-primary btn-lg disabled:opacity-60"><span>{copy.submit}</span><Icon name="arrow-right" /></button>
-                <button type="button" id="lead-skip" hidden class="btn btn-secondary btn-lg">{copy.fuSkip}</button>
               </div>
               <div class="sm:col-span-2">
                 <p class="caption leading-relaxed">{copy.safety}</p>
@@ -923,7 +923,6 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
     const status = document.getElementById("lead-status");
     const button = document.getElementById("lead-submit") as HTMLButtonElement;
     const buttonLabel = button.querySelector("span") as HTMLSpanElement;
-    const skip = document.getElementById("lead-skip") as HTMLButtonElement;
     const followup = document.getElementById("lead-followup") as HTMLElement;
     const fuQuestion = document.getElementById("lead-fu-question") as HTMLElement;
     const fuOptions = document.getElementById("lead-fu-options") as HTMLElement;
@@ -981,7 +980,6 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
       );
       fuAnswer.value = "";
       followup.hidden = false;
-      skip.hidden = false;
       buttonLabel.textContent = button.dataset.labelFu || buttonLabel.textContent;
       if (status) status.textContent = "";
       followup.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -993,7 +991,7 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
     const send = async (data: Record<string, unknown>, endpoint: string, answer?: { q: string; a: string }) => {
       const attempt = answer ? [...followups, answer] : followups;
       inFlight = true;
-      button.disabled = skip.disabled = true;
+      button.disabled = true;
       if (status) status.textContent = (attempt.length || data.skip_check ? form.dataset.sending : form.dataset.checking) || "";
       try {
         const response = await fetch(endpoint, {
@@ -1022,7 +1020,7 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
         (window as any).umami?.track?.("lead-error", { reason: String((error as Error)?.message || error).slice(0, 100) });
       } finally {
         inFlight = false;
-        button.disabled = skip.disabled = false;
+        button.disabled = false;
       }
     };
 
@@ -1036,11 +1034,6 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
       const body = JSON.stringify({ ...collect(), followups: attempt, skip_check: true });
       if (body === beaconed) return;
       if (navigator.sendBeacon?.(form.dataset.endpoint, new Blob([body], { type: "text/plain" }))) beaconed = body;
-    });
-
-    skip.addEventListener("click", () => {
-      if (!pending || !form.dataset.endpoint) return;
-      void send({ ...collect(), skip_check: true }, form.dataset.endpoint, { q: fuQuestion.textContent || "", a: "" });
     });
 
     form.addEventListener("submit", async (event) => {
@@ -1065,6 +1058,11 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
         email.setCustomValidity(value && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(value) ? form.dataset.emailError || "" : "");
         email.addEventListener("input", () => email.setCustomValidity(""), { once: true });
       }
+      // A few words about the problem, not an empty or one-word form.
+      const message = document.getElementById("lead-message") as HTMLTextAreaElement;
+      const words = message.value.trim().split(/\s+/).filter(Boolean).length;
+      message.setCustomValidity(words < 3 ? form.dataset.messageError || "" : "");
+      message.addEventListener("input", () => message.setCustomValidity(""), { once: true });
       if (!form.reportValidity()) return;
 
       const data = collect();
