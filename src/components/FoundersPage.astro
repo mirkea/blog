@@ -5,7 +5,6 @@ import Icon from "./ui/Icon.astro";
 
 const base = import.meta.env.BASE_URL;
 const leadsWorkerUrl = import.meta.env.PUBLIC_LEADS_WORKER_URL || "";
-const calUrl = "https://cal.com/braescu-mircea/30min";
 const linkedin = "https://www.linkedin.com/in/mircea-braescu/";
 
 // Romanian only, "tu" register: founders, not the firms /servicii talks to. No diacritics on purpose.
@@ -21,7 +20,6 @@ const copy = {
   h1u: "produsul.",
   lead: "Intru alaturi de tine ca cofondator tehnic si pornim impreuna o firma noua pentru produs. Nu construiesc si plec: raman pe termen lung si raspund eu de produs, ca tu sa te ocupi de clienti si de vanzari.",
   cta: "Spune-mi ideea",
-  ctaSecondary: "Programeaza un apel",
   trust: [
     "20 de ani in software",
     "Fost PM pe verified.eu, vanduta pentru 31 mil. EUR",
@@ -187,7 +185,6 @@ const copy = {
     reply: "Cum preferi sa continuam",
     replyOptions: ["Raspuns in scris", "Un apel"],
   },
-  orCall: "Preferi sa vorbim direct?",
   safety:
     "Lucrez din Bucuresti, in UE, conform GDPR. Ce imi scrii ramane intre noi. Facturez prin MIRKEA INTERACTIVE S.R.L., CUI 50876040.",
   consent: "Folosesc datele doar ca sa iti raspund despre aceasta idee.",
@@ -222,7 +219,6 @@ const copy = {
           <p class="lead mt-6 max-w-2xl">{copy.lead}</p>
           <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <a href="#idee" data-umami-event="founder-hero-form" class="btn btn-primary btn-lg">{copy.cta}<Icon name="arrow-right" /></a>
-            <a href={calUrl} target="_blank" rel="noopener" data-umami-event="founder-hero-call" class="btn btn-secondary btn-lg"><Icon name="calendar" />{copy.ctaSecondary}</a>
           </div>
           <ul class="checklist mt-12 sm:grid sm:grid-cols-2 sm:gap-x-10 lg:max-w-4xl">
             {copy.trust.map((item) => <li><Icon name="check" /><span>{item}</span></li>)}
@@ -393,7 +389,7 @@ const copy = {
           <h2 class="title">{copy.formTitle}</h2>
           <p class="lead mt-5">{copy.formNote}</p>
         </header>
-        <div class="rise mt-12 grid gap-4 lg:grid-cols-[3fr_2fr]">
+        <div class="rise mt-12 max-w-3xl">
           <div class="card card-white">
             <p class="heading">{copy.formLead}</p>
             <form
@@ -462,10 +458,6 @@ const copy = {
               <p class="title-sm mt-6">{copy.doneTitle}</p>
               <p class="body mx-auto mt-3 max-w-md">{copy.success}</p>
             </div>
-          </div>
-          <div class="card card-ink flex flex-col self-start">
-            <p class="heading">{copy.orCall}</p>
-            <a href={calUrl} target="_blank" rel="noopener" data-umami-event="founder-form-call" class="btn btn-invert btn-lg mt-6 self-start"><Icon name="calendar" />{copy.ctaSecondary}</a>
           </div>
         </div>
       </div>
