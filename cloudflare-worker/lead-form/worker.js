@@ -206,8 +206,10 @@ export default {
     // one short question, two at most, before he calls back.
     const words = String(lead.message || "").trim().split(/\s+/).filter(Boolean).length;
     if (lead.skip_check || followups.length >= MAX_FOLLOWUPS || (followups.length === 0 && words >= CLEAR_WORDS)) {
+      // The answers email still gets a fresh one-line summary of the need.
+      const final = followups.length ? await checkLead(lead, followups, env) : null;
       const label = followups.length ? "Follow-up answered" : "New free-call request";
-      return send(`${label}: ${name}`, "Call back within one working day.");
+      return send(`${label}: ${name}`, `Call back within one working day. ${final?.summary ? `Need (AI summary): ${final.summary.slice(0, 400)}` : ""}`);
     }
 
     const check = await checkLead(lead, followups, env);

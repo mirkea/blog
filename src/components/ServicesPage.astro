@@ -932,11 +932,29 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
     // The AI follow-up: the worker answers either { question, options } (ask the visitor) or { sent } (lead emailed).
     // Questions asked so far and their answers travel with every send, so the worker stays stateless.
     const followups: { q: string; a: string }[] = [];
-    let pending: Record<string, unknown> | null = null;
+    let pending = false;
+    let inFlight = false;
+
+    // Read the form each time, so a correction made while answering still reaches him.
+    const collect = () => {
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      delete data["fu-option"];
+      data.lang = form.dataset.lang || "";
+      data.page = window.location.pathname + window.location.search;
+      // Untouched calculator: say so instead of sending its sample numbers as if they were the visitor's.
+      if (!document.getElementById("savings-calc")?.dataset.touched) {
+        data.hours_per_week = data.hourly_cost = data.yearly_savings = "default";
+      }
+      return data;
+    };
+    const currentAnswer = () => {
+      const picked = (fuOptions.querySelector("input:checked") as HTMLInputElement | null)?.value || "";
+      return [picked, fuAnswer.value.trim()].filter(Boolean).join(". ");
+    };
 
     const showDone = () => {
       form.reset();
-      pending = null;
+      pending = false;
       if (status) status.textContent = "";
       const done = document.getElementById("lead-done");
       if (done) {
@@ -971,22 +989,26 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
       (window as any).umami?.track?.("lead-followup", { round: followups.length + 1 });
     };
 
-    const send = async (data: Record<string, unknown>, endpoint: string) => {
+    // The answer being sent joins the list only once the worker has it, so a retry after an error can't double it.
+    const send = async (data: Record<string, unknown>, endpoint: string, answer?: { q: string; a: string }) => {
+      const attempt = answer ? [...followups, answer] : followups;
+      inFlight = true;
       button.disabled = skip.disabled = true;
-      if (status) status.textContent = (followups.length || data.skip_check ? form.dataset.sending : form.dataset.checking) || "";
+      if (status) status.textContent = (attempt.length || data.skip_check ? form.dataset.sending : form.dataset.checking) || "";
       try {
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...data, followups }),
+          body: JSON.stringify({ ...data, followups: attempt }),
         });
         if (!response.ok) {
           const reason = (await response.text().catch(() => "")).slice(0, 80);
           throw new Error(`${response.status} ${reason}`.trim());
         }
         const result = await response.json().catch(() => ({ sent: true }));
+        if (answer) followups.push(answer);
         if (result.question) {
-          pending = data;
+          pending = true;
           askFollowUp(String(result.question), Array.isArray(result.options) ? result.options.map(String) : []);
           return;
         }
@@ -999,22 +1021,23 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
         // Failed sends are counted too, with the HTTP status or the network error, so they can't hide.
         (window as any).umami?.track?.("lead-error", { reason: String((error as Error)?.message || error).slice(0, 100) });
       } finally {
+        inFlight = false;
         button.disabled = skip.disabled = false;
       }
     };
 
     // Someone who leaves mid-question still reaches him: the request goes out as it is.
+    // The open question goes with it, with whatever they typed so far.
     window.addEventListener("pagehide", () => {
-      if (!pending || !form.dataset.endpoint) return;
-      const body = JSON.stringify({ ...pending, followups, skip_check: true });
+      if (!pending || inFlight || !form.dataset.endpoint) return;
+      const attempt = [...followups, { q: fuQuestion.textContent || "", a: currentAnswer() }];
+      const body = JSON.stringify({ ...collect(), followups: attempt, skip_check: true });
       navigator.sendBeacon?.(form.dataset.endpoint, new Blob([body], { type: "text/plain" }));
-      pending = null;
     });
 
     skip.addEventListener("click", () => {
       if (!pending || !form.dataset.endpoint) return;
-      followups.push({ q: fuQuestion.textContent || "", a: "" });
-      void send({ ...pending, skip_check: true }, form.dataset.endpoint);
+      void send({ ...collect(), skip_check: true }, form.dataset.endpoint, { q: fuQuestion.textContent || "", a: "" });
     });
 
     form.addEventListener("submit", async (event) => {
@@ -1023,14 +1046,12 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
 
       // Answering a follow-up: add the answer and send again.
       if (pending && endpoint) {
-        const picked = (fuOptions.querySelector("input:checked") as HTMLInputElement | null)?.value || "";
-        const typed = fuAnswer.value.trim();
-        if (!picked && !typed) {
+        const answer = currentAnswer();
+        if (!answer) {
           fuAnswer.focus();
           return;
         }
-        followups.push({ q: fuQuestion.textContent || "", a: [picked, typed].filter(Boolean).join(". ") });
-        await send(pending, endpoint);
+        await send(collect(), endpoint, { q: fuQuestion.textContent || "", a: answer });
         return;
       }
 
@@ -1043,15 +1064,7 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
       }
       if (!form.reportValidity()) return;
 
-      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-      delete data["fu-option"];
-      data.lang = form.dataset.lang || "";
-      data.page = window.location.pathname + window.location.search;
-      // Untouched calculator: say so instead of sending its sample numbers as if they were the visitor's.
-      if (!document.getElementById("savings-calc")?.dataset.touched) {
-        data.hours_per_week = data.hourly_cost = data.yearly_savings = "default";
-      }
-
+      const data = collect();
       if (!endpoint) {
         // No worker configured yet: hand the lead to the visitor's mail app instead.
         const body = Object.entries(data)
