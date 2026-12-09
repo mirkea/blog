@@ -205,7 +205,9 @@ export default {
     // one short question, two at most, before he calls back.
     const words = String(lead.message || "").trim().split(/\s+/).filter(Boolean).length;
     // No empty requests: a pick and a few words about the problem (the page checks this too).
-    if (!lead.interest || String(lead.message || "").trim().split(/\s+/).filter(Boolean).length < 3) {
+    // Checked on the first send only: by a follow-up the request is already in his inbox, and a
+    // page-leave beacon must still deliver the answer even if the problem text was shortened.
+    if (followups.length === 0 && (!lead.interest || words < 3)) {
       return new Response("Interest and a few words about the problem are required", { status: 400, headers });
     }
     // "Just exploring" with a few words is enough: no questions.

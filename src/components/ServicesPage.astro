@@ -1040,8 +1040,16 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
       event.preventDefault();
       const endpoint = form.dataset.endpoint;
 
+      // A few words about the problem, not an empty or one-word form. Checked on every send:
+      // the problem stays editable while a follow-up question is open.
+      const message = document.getElementById("lead-message") as HTMLTextAreaElement;
+      const words = message.value.trim().split(/\s+/).filter(Boolean).length;
+      message.setCustomValidity(words < 3 ? form.dataset.messageError || "" : "");
+      message.addEventListener("input", () => message.setCustomValidity(""), { once: true });
+
       // Answering a follow-up: add the answer and send again.
       if (pending && endpoint) {
+        if (!message.reportValidity()) return;
         const answer = currentAnswer();
         if (!answer) {
           fuAnswer.focus();
@@ -1058,11 +1066,6 @@ const waHref = `https://wa.me/${phone.href.slice(1)}?text=${encodeURIComponent(c
         email.setCustomValidity(value && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(value) ? form.dataset.emailError || "" : "");
         email.addEventListener("input", () => email.setCustomValidity(""), { once: true });
       }
-      // A few words about the problem, not an empty or one-word form.
-      const message = document.getElementById("lead-message") as HTMLTextAreaElement;
-      const words = message.value.trim().split(/\s+/).filter(Boolean).length;
-      message.setCustomValidity(words < 3 ? form.dataset.messageError || "" : "");
-      message.addEventListener("input", () => message.setCustomValidity(""), { once: true });
       if (!form.reportValidity()) return;
 
       const data = collect();
