@@ -6,7 +6,7 @@ export const saloaneDemo: IndustryDemoConfig = {
   pageTitle: "Demo asistent WhatsApp pentru saloane si studiouri | Mircea Braescu",
   pageDescription:
     "Vezi cum un asistent automat pe WhatsApp raspunde clientelor dupa program, face programari, trimite remindere si sincronizeaza datele direct in uneltele salonului sau studioului tau.",
-  nichePill: "Demo interactiv · Saloane beauty, laser si studiouri wellness",
+  nichePill: "Demo · Saloane si studiouri",
   heroTitleA: "Raspuns automat pe WhatsApp",
   heroTitleB: "pentru salonul sau studioul tau.",
   heroLead:
