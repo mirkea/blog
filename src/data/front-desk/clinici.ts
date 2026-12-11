@@ -6,7 +6,7 @@ export const cliniciDemo: IndustryDemoConfig = {
   pageTitle: "Demo asistent WhatsApp pentru clinici | Mircea Braescu",
   pageDescription:
     "Vezi cum un asistent automat pe WhatsApp raspunde pacientilor dupa program, face programari, trimite remindere si sincronizeaza datele direct in uneltele clinicii tale.",
-  nichePill: "Demo interactiv · Clinici dentare si estetice",
+  nichePill: "Demo · Clinici dentare si estetice",
   heroTitleA: "Raspuns automat pe WhatsApp",
   heroTitleB: "pentru receptia clinicii tale.",
   heroLead:

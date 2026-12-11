@@ -36,6 +36,11 @@ export default function LaptopMock({
   return (
     <div className={`fd-laptop ${highlighted ? "is-on" : ""}`}>
       <div className="fd-laptop-screen">
+        {/* Mobile-only subtle tablet front camera */}
+        <div className="fd-tablet-top" aria-hidden="true">
+          <span className="fd-tablet-cam" />
+        </div>
+
         <div className="fd-laptop-chrome">
           <div className="fd-laptop-dots" aria-hidden="true">
             <span />
@@ -55,7 +60,7 @@ export default function LaptopMock({
             onClick={() => onSelectTool("sheets")}
           >
             <span className="fd-tool-dot" style={{ background: "#0F9D58" }} />
-            Google Sheets
+            <span className="fd-tool-name">Google Sheets</span>
           </button>
           <button
             type="button"
@@ -65,7 +70,7 @@ export default function LaptopMock({
             onClick={() => onSelectTool("calendar")}
           >
             <span className="fd-tool-dot" style={{ background: "#1A73E8" }} />
-            Google Calendar
+            <span className="fd-tool-name">Google Calendar</span>
           </button>
           <button
             type="button"
@@ -75,7 +80,7 @@ export default function LaptopMock({
             onClick={() => onSelectTool("crm")}
           >
             <span className="fd-tool-dot" style={{ background: config.crm.accent }} />
-            {config.crm.tabLabel}
+            <span className="fd-tool-name">{config.crm.tabLabel}</span>
           </button>
         </div>
 
@@ -103,6 +108,11 @@ export default function LaptopMock({
           {activeTool === "crm" && config.key === "auto" && (
             <AutoCrmView config={config.crm} rows={rows} flashRowId={flashRowId} />
           )}
+        </div>
+
+        {/* Mobile-only tablet home indicator bar */}
+        <div className="fd-tablet-bottom" aria-hidden="true">
+          <span className="fd-tablet-home" />
         </div>
       </div>
       <div className="fd-laptop-base" aria-hidden="true" />

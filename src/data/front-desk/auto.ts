@@ -6,7 +6,7 @@ export const autoDemo: IndustryDemoConfig = {
   pageTitle: "Demo asistent WhatsApp pentru detailing si service auto | Mircea Braescu",
   pageDescription:
     "Vezi cum un asistent automat pe WhatsApp raspunde clientilor cand esti in hala sau dupa program, programeaza masini pe posturi si trece totul direct in calendarul tau.",
-  nichePill: "Demo interactiv · Detailing si service auto",
+  nichePill: "Demo · Detailing si service auto",
   heroTitleA: "Raspuns automat pe WhatsApp",
   heroTitleB: "pentru atelierul tau auto.",
   heroLead:

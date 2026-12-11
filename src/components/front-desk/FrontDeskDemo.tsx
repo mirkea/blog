@@ -770,6 +770,7 @@ export default function FrontDeskDemo({
     <div className="fd-demo">
       {/* Use-case selector bar + autoplay toggle */}
       <div className="fd-toolbar">
+        {/* Desktop (>= 768px): 6-tab segmented bar */}
         <div className="fd-tabs-scroll">
           <div className="seg fd-tabs" role="tablist" aria-label="Scenarii demo">
             {config.scenes.map((sc, idx) => (
@@ -786,6 +787,25 @@ export default function FrontDeskDemo({
               </button>
             ))}
           </div>
+        </div>
+
+        {/* Mobile (< 768px): native Ink UI select so all 6 scenarios are obvious */}
+        <div className="fd-mobile-select-wrap">
+          <label className="sr-only" htmlFor="fd-scene-select">
+            Alege scenariul
+          </label>
+          <select
+            id="fd-scene-select"
+            className="select fd-mobile-select"
+            value={sceneIdx}
+            onChange={(e) => handleTabSelect(Number(e.target.value))}
+          >
+            {config.scenes.map((sc, idx) => (
+              <option key={sc.key} value={idx}>
+                {idx + 1}/{config.scenes.length} · {sc.tabLabel}
+              </option>
+            ))}
+          </select>
         </div>
 
         <button
@@ -806,7 +826,8 @@ export default function FrontDeskDemo({
               <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="currentColor" d="M8 5v14l11-7z" />
               </svg>
-              <span>Ruleaza tot automat</span>
+              <span className="fd-auto-label-desktop">Ruleaza tot automat</span>
+              <span className="fd-auto-label-mobile">Auto</span>
             </>
           )}
         </button>
