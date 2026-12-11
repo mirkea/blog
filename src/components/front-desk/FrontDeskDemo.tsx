@@ -865,8 +865,27 @@ export default function FrontDeskDemo({
                 trackDemo("demo-mobile-sync-jump", { scene: currentScene.key })
               }
             >
-              <span className="fd-mobile-sync-dot" aria-hidden="true" />
-              <span>{mobileSyncNote} · Vezi mai jos ↓</span>
+              <span className="fd-mobile-sync-main">
+                <svg
+                  className="fd-mobile-sync-ico"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" fill="currentColor" opacity="0.16" />
+                  <path
+                    d="M8 12.4l2.6 2.6L16.5 9"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span className="fd-mobile-sync-text">{mobileSyncNote}</span>
+              </span>
+              <span className="fd-mobile-sync-cta">Vezi ↓</span>
             </a>
           )}
 
