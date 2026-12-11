@@ -5,12 +5,14 @@ import Icon from "../ui/Icon.astro";
 import ThemeToggle from "../ThemeToggle.astro";
 import FrontDeskDemo from "./FrontDeskDemo";
 import type { IndustryDemoConfig } from "../../data/front-desk/types";
+import { getDemoFaq } from "../../data/front-desk/faq";
 
 interface Props {
   config: IndustryDemoConfig;
 }
 
 const { config } = Astro.props;
+const faqItems = getDemoFaq(config.key);
 const base = import.meta.env.BASE_URL;
 const phone = "40741141095";
 const email = "contact@mirkea.com";
@@ -198,6 +200,36 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
                   <Icon name="arrow-right" class="size-3.5" />
                 </a>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ: practical questions surfaced by buyer personas -->
+        <div class="py-8 sm:py-12" data-track-view="demo-faq">
+          <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[2fr_3fr]">
+            <div>
+              <p class="eyebrow">Intrebari frecvente</p>
+              <h2 class="title-sm mt-2">Ce ai nevoie ca sa pornim</h2>
+              <p class="body mt-3 text-base text-ink-2">
+                Raspunsuri directe despre WhatsApp Business, uneltele tale, costuri si control.
+              </p>
+            </div>
+            <div>
+              {
+                faqItems.map((item, index) => (
+                  <details
+                    class="disclosure"
+                    data-track-open="faq"
+                    data-track-label={`${config.key}:${index + 1}. ${item.q}`}
+                  >
+                    <summary>
+                      <span>{item.q}</span>
+                      <Icon name="add-circle" />
+                    </summary>
+                    <p>{item.a}</p>
+                  </details>
+                ))
+              }
             </div>
           </div>
         </div>
