@@ -1,0 +1,297 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import logoRaw from "../../../public/logo.svg?raw";
+import Icon from "../ui/Icon.astro";
+import ThemeToggle from "../ThemeToggle.astro";
+import FrontDeskDemo from "./FrontDeskDemo";
+import type { IndustryDemoConfig } from "../../data/front-desk/types";
+
+interface Props {
+  config: IndustryDemoConfig;
+}
+
+const { config } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const phone = "40741141095";
+const email = "contact@mirkea.com";
+const linkedin = "https://www.linkedin.com/in/mircea-braescu/";
+
+const waHref = `https://wa.me/${phone}?text=${encodeURIComponent(config.whatsappPrefill)}`;
+const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubject)}&body=${encodeURIComponent(config.emailBody)}`;
+---
+
+<Layout
+  title={config.pageTitle}
+  description={config.pageDescription}
+  lang="ro"
+  landing
+  wide
+  noMetaPixel
+>
+  <div class="front-desk-page">
+    <!-- Top bar + compact hero -->
+    <section class="section section-surface !pt-6 !pb-10 sm:!pt-8 sm:!pb-14">
+      <div class="wrap">
+        <header class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <a
+            href={base}
+            class="flex shrink-0 items-center text-ink"
+            aria-label="Mircea Braescu"
+          >
+            <span
+              class="inline-block size-8 [&>svg]:h-full [&>svg]:w-full"
+              set:html={logoRaw}
+            />
+          </a>
+          <span
+            id="demo-hero-pill"
+            class="pill pill-float pill-dot order-last sm:order-none"
+          >
+            {config.nichePill}
+          </span>
+          <div class="ml-auto flex items-center gap-2">
+            <ThemeToggle />
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener"
+              data-demo-wa
+              data-umami-event="demo-whatsapp-top"
+              data-umami-event-niche={config.key}
+              class="btn btn-primary btn-sm"
+            >
+              <Icon name="message" />
+              <span>{config.whatsappCtaText}</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="mt-10 max-w-4xl sm:mt-12">
+          <h1 class="title">
+            <span class="block">{config.heroTitleA}</span>
+            <span class="tone-2 block">{config.heroTitleB}</span>
+          </h1>
+          <p class="lead mt-4 max-w-2xl">{config.heroLead}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Demo Stage -->
+    <section class="section !py-10 sm:!py-14" data-track-view="demo-stage">
+      <div class="wrap">
+        <FrontDeskDemo client:load config={config} />
+      </div>
+    </section>
+
+    <!-- Niche-tailored trust pillars -->
+    <section class="section section-surface !py-12 sm:!py-16" data-track-view="demo-pillars">
+      <div class="wrap">
+        <div class="grid gap-6 md:grid-cols-3">
+          {
+            config.pillars.map((p) => (
+              <div class="card card-white">
+                <Icon name={p.icon} class="card-icon text-ink" />
+                <h2 class="heading text-xl">{p.title}</h2>
+                <p class="body mt-2 text-base">{p.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Human credibility + Sandbox Demo CTA -->
+    <section class="section !py-14 sm:!py-20">
+      <div class="wrap space-y-6">
+        <div class="card" data-track-view="demo-profile">
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-7">
+            <img
+              src={`${base}profile.webp`}
+              alt="Mircea Braescu"
+              width="80"
+              height="80"
+              class="size-16 shrink-0 rounded-full object-cover sm:size-20"
+            />
+            <div class="min-w-0 flex-1">
+              <p class="eyebrow text-sm">Cine construieste asta</p>
+              <h2 class="heading mt-1 text-2xl">
+                Mircea Braescu · 20 de ani in software, 10 in product management
+              </h2>
+              <p class="body mt-2 max-w-3xl text-[0.98rem]">
+                Product manager, designer si programator: construiesc sisteme reale cap-coada, de
+                la prima discutie pana la implementare, fara intermediari.
+              </p>
+
+              <div class="mt-6 grid gap-4 md:grid-cols-3">
+                <div class="rounded-[var(--radius-tile)] bg-canvas p-4">
+                  <p class="text-sm font-semibold text-ink">Construit deja pentru Arabia Saudita</p>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-2">
+                    Nu pornim de la zero: acelasi sistem de receptie pe WhatsApp este construit si
+                    in pilot pentru clinici si afaceri de servicii din Arabia Saudita, adaptat acum
+                    la piata din Romania.
+                  </p>
+                </div>
+                <div class="rounded-[var(--radius-tile)] bg-canvas p-4">
+                  <p class="text-sm font-semibold text-ink">Produse livrate cap-coada</p>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-2">
+                    Fost delivery PM pe verified.eu (vanduta pentru 31 mil. EUR) si CPO intr-un
+                    studio nordic. Pe cont propriu am lansat{" "}
+                    <a
+                      href="https://carvuu.com"
+                      target="_blank"
+                      rel="noopener"
+                      data-umami-event="demo-profile-link"
+                      data-umami-event-target="carvuu"
+                      data-umami-event-niche={config.key}
+                      class="link-underline"
+                    >Carvuu</a> (aplicatie auto),{" "}
+                    <a
+                      href="https://acomag.ro"
+                      target="_blank"
+                      rel="noopener"
+                      data-umami-event="demo-profile-link"
+                      data-umami-event-target="acomag"
+                      data-umami-event-niche={config.key}
+                      class="link-underline"
+                    >AcoMag</a> (magazin online) si{" "}
+                    <a
+                      href="https://kutaway.com"
+                      target="_blank"
+                      rel="noopener"
+                      data-umami-event="demo-profile-link"
+                      data-umami-event-target="kutaway"
+                      data-umami-event-niche={config.key}
+                      class="link-underline"
+                    >Kutaway</a>.
+                  </p>
+                </div>
+                <div class="rounded-[var(--radius-tile)] bg-canvas p-4">
+                  <p class="text-sm font-semibold text-ink">Lucrezi direct cu mine</p>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-2">
+                    Din Bucuresti, conform GDPR, fara agentii intermediare sau oameni de vanzari.
+                    Facturez prin MIRKEA INTERACTIVE S.R.L., CUI 50876040.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                <a
+                  href={linkedin}
+                  target="_blank"
+                  rel="noopener"
+                  data-umami-event="demo-profile-link"
+                  data-umami-event-target="linkedin"
+                  data-umami-event-niche={config.key}
+                  class="link-underline inline-flex items-center gap-1 font-medium"
+                >
+                  <span>Profil LinkedIn</span>
+                  <Icon name="arrow-up-right" class="size-3.5" />
+                </a>
+                <a
+                  href={`${base}servicii`}
+                  data-umami-event="demo-profile-link"
+                  data-umami-event-target="servicii"
+                  data-umami-event-niche={config.key}
+                  class="link-underline inline-flex items-center gap-1 font-medium"
+                >
+                  <span>Servicii si alte proiecte</span>
+                  <Icon name="arrow-right" class="size-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-ink" data-track-view="demo-cta">
+          <div class="max-w-3xl">
+            <p class="pill pill-quiet mb-4">Demo gratuit pe lista ta de servicii</p>
+            <h2 class="title-sm">
+              Vrei sa testezi pe serviciile tale, fara sa atingem numarul tau real?
+            </h2>
+            <p class="lead mt-4 max-w-2xl">{config.ctaToolsPrompt}</p>
+            <p class="mt-4 text-sm text-on-ink-2">
+              Fara comision pe programare sau per client. Cost fix lunar, discutam exact dupa ce
+              vedem fluxul tau.
+            </p>
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener"
+                data-demo-wa
+                data-umami-event="demo-whatsapp-cta"
+                data-umami-event-niche={config.key}
+                class="btn btn-invert btn-lg"
+              >
+                <Icon name="message" />
+                <span>{config.whatsappCtaText}</span>
+              </a>
+              <a
+                href={mailHref}
+                data-demo-mail
+                data-umami-event="demo-email-cta"
+                data-umami-event-niche={config.key}
+                class="btn btn-lg border border-on-ink/25 bg-transparent text-on-ink hover:bg-on-ink/10"
+              >
+                <Icon name="mail" />
+                <span>Trimite un email</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer slot="footer" class="border-t border-line bg-surface py-8 text-sm text-ink-2">
+    <div class="wrap flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        Firma, clientii si programarile din acest demo sunt date exemplu pentru prezentare.
+      </p>
+      <p class="text-ink-3">Mircea Braescu · contact@mirkea.com</p>
+    </div>
+  </footer>
+
+  <!-- Hybrid URL personalization: ?firma=Name personalizes only the outer hero pill, CTAs, and Umami metadata -->
+  <script
+    is:inline
+    define:vars={{
+      phone,
+      email,
+      baseWaPrefill: config.whatsappPrefill,
+      baseEmailSubject: config.emailSubject,
+      baseEmailBody: config.emailBody,
+    }}
+  >
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get("firma") || params.get("pentru") || "").trim();
+      if (!raw) return;
+      var firma = raw.replace(/\s+/g, " ").slice(0, 60);
+      var pill = document.getElementById("demo-hero-pill");
+      if (pill) pill.textContent = "Demo pregatit pentru " + firma;
+
+      var customWa =
+        "https://wa.me/" +
+        phone +
+        "?text=" +
+        encodeURIComponent(baseWaPrefill + " (" + firma + ")");
+      document.querySelectorAll("[data-demo-wa]").forEach(function (el) {
+        el.setAttribute("href", customWa);
+        el.setAttribute("data-umami-event-firma", firma);
+      });
+
+      var customMail =
+        "mailto:" +
+        email +
+        "?subject=" +
+        encodeURIComponent(baseEmailSubject + " - " + firma) +
+        "&body=" +
+        encodeURIComponent(baseEmailBody + "\nFirma: " + firma + "\n");
+      document.querySelectorAll("[data-demo-mail]").forEach(function (el) {
+        el.setAttribute("href", customMail);
+        el.setAttribute("data-umami-event-firma", firma);
+      });
+    })();
+  </script>
+</Layout>
