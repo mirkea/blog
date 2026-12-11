@@ -14,27 +14,10 @@ const { config } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const phone = "40741141095";
 const email = "contact@mirkea.com";
+const linkedin = "https://www.linkedin.com/in/mircea-braescu/";
 
 const waHref = `https://wa.me/${phone}?text=${encodeURIComponent(config.whatsappPrefill)}`;
 const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubject)}&body=${encodeURIComponent(config.emailBody)}`;
-
-const pillars = [
-  {
-    icon: "message",
-    title: "Pe numarul tau de WhatsApp",
-    text: "Clientii scriu pe numarul pe care il stiu deja. Poti interveni si raspunde manual oricand.",
-  },
-  {
-    icon: "layers",
-    title: "Se conecteaza la uneltele tale",
-    text: "Programarile ajung direct in Google Sheets, Google Calendar sau CRM-ul pe care il folosesti deja.",
-  },
-  {
-    icon: "shield",
-    title: "Datele raman la tine",
-    text: "Fara aplicatii noi de invatat si fara sa iti blochezi baza de clienti intr-o platforma inchisa.",
-  },
-];
 ---
 
 <Layout
@@ -60,7 +43,10 @@ const pillars = [
               set:html={logoRaw}
             />
           </a>
-          <span class="pill pill-float pill-dot order-last sm:order-none">
+          <span
+            id="demo-hero-pill"
+            class="pill pill-float pill-dot order-last sm:order-none"
+          >
             {config.nichePill}
           </span>
           <div class="ml-auto flex items-center gap-2">
@@ -69,6 +55,7 @@ const pillars = [
               href={waHref}
               target="_blank"
               rel="noopener"
+              data-demo-wa
               data-umami-event="demo-whatsapp-top"
               data-umami-event-niche={config.key}
               class="btn btn-primary btn-sm"
@@ -96,12 +83,12 @@ const pillars = [
       </div>
     </section>
 
-    <!-- Trust pillars -->
+    <!-- Niche-tailored trust pillars -->
     <section class="section section-surface !py-12 sm:!py-16">
       <div class="wrap">
         <div class="grid gap-6 md:grid-cols-3">
           {
-            pillars.map((p) => (
+            config.pillars.map((p) => (
               <div class="card card-white">
                 <Icon name={p.icon} class="card-icon text-ink" />
                 <h2 class="heading text-xl">{p.title}</h2>
@@ -113,24 +100,63 @@ const pillars = [
       </div>
     </section>
 
-    <!-- Bottom CTA: Primary WhatsApp, Secondary Email -->
+    <!-- Human credibility + Sandbox Demo CTA -->
     <section class="section !py-14 sm:!py-20">
-      <div class="wrap">
+      <div class="wrap space-y-6">
+        <div class="card flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+          <img
+            src={`${base}profile.webp`}
+            alt="Mircea Braescu"
+            width="72"
+            height="72"
+            class="size-16 shrink-0 rounded-full object-cover sm:size-[72px]"
+          />
+          <div class="min-w-0 flex-1">
+            <p class="heading text-lg">Cine construieste asta</p>
+            <p class="body mt-1.5 text-[0.98rem]">
+              Sunt Mircea Braescu. Am 20 de ani in software si 10 in product management (fost
+              delivery PM pe verified.eu, vanduta pentru 31 mil. EUR). Lucrez direct cu tine din
+              Bucuresti, conform GDPR, fara agentii intermediare. Facturez prin MIRKEA INTERACTIVE
+              S.R.L., CUI 50876040.
+            </p>
+            <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <a
+                href={linkedin}
+                target="_blank"
+                rel="noopener"
+                class="link-underline inline-flex items-center gap-1 font-medium"
+              >
+                <span>LinkedIn</span>
+                <Icon name="arrow-up-right" class="size-3.5" />
+              </a>
+              <a
+                href={`${base}servicii`}
+                class="link-underline inline-flex items-center gap-1 font-medium"
+              >
+                <span>Alte proiecte si servicii</span>
+                <Icon name="arrow-right" class="size-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+
         <div class="card card-ink">
           <div class="max-w-3xl">
-            <p class="pill pill-quiet mb-4">Test gratuit pe fluxul tau</p>
+            <p class="pill pill-quiet mb-4">Demo gratuit pe lista ta de servicii</p>
             <h2 class="title-sm">
-              Vrei sa vezi cum ar functiona pe numarul si uneltele tale?
+              Vrei sa testezi pe serviciile tale, fara sa atingem numarul tau real?
             </h2>
-            <p class="lead mt-4 max-w-2xl">
-              Scrie-mi pe WhatsApp ce servicii ai si ce calendar sau CRM folosesti acum. Iti spun
-              direct cum se poate lega si cat dureaza implementarea.
+            <p class="lead mt-4 max-w-2xl">{config.ctaToolsPrompt}</p>
+            <p class="mt-4 text-sm text-on-ink-2">
+              Fara comision pe programare sau per client. Cost fix lunar, discutam exact dupa ce
+              vedem fluxul tau.
             </p>
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <a
                 href={waHref}
                 target="_blank"
                 rel="noopener"
+                data-demo-wa
                 data-umami-event="demo-whatsapp-cta"
                 data-umami-event-niche={config.key}
                 class="btn btn-invert btn-lg"
@@ -140,6 +166,7 @@ const pillars = [
               </a>
               <a
                 href={mailHref}
+                data-demo-mail
                 data-umami-event="demo-email-cta"
                 data-umami-event-niche={config.key}
                 class="btn btn-lg border border-on-ink/25 bg-transparent text-on-ink hover:bg-on-ink/10"
@@ -162,4 +189,45 @@ const pillars = [
       <p class="text-ink-3">Mircea Braescu · contact@mirkea.com</p>
     </div>
   </footer>
+
+  <!-- Hybrid URL personalization: ?firma=Name personalizes only the outer hero pill and CTA prefill -->
+  <script
+    is:inline
+    define:vars={{
+      phone,
+      email,
+      baseWaPrefill: config.whatsappPrefill,
+      baseEmailSubject: config.emailSubject,
+      baseEmailBody: config.emailBody,
+    }}
+  >
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get("firma") || params.get("pentru") || "").trim();
+      if (!raw) return;
+      var firma = raw.replace(/\s+/g, " ").slice(0, 60);
+      var pill = document.getElementById("demo-hero-pill");
+      if (pill) pill.textContent = "Demo pregatit pentru " + firma;
+
+      var customWa =
+        "https://wa.me/" +
+        phone +
+        "?text=" +
+        encodeURIComponent(baseWaPrefill + " (" + firma + ")");
+      document.querySelectorAll("[data-demo-wa]").forEach(function (el) {
+        el.setAttribute("href", customWa);
+      });
+
+      var customMail =
+        "mailto:" +
+        email +
+        "?subject=" +
+        encodeURIComponent(baseEmailSubject + " - " + firma) +
+        "&body=" +
+        encodeURIComponent(baseEmailBody + "\nFirma: " + firma + "\n");
+      document.querySelectorAll("[data-demo-mail]").forEach(function (el) {
+        el.setAttribute("href", customMail);
+      });
+    })();
+  </script>
 </Layout>

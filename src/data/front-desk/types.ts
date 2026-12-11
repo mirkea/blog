@@ -160,6 +160,8 @@ export interface FlowBookingConfig {
   serviceValue: string;
   providerLabel: string;
   providerValue: string;
+  extraFieldLabel?: string;
+  extraFieldValue?: string;
   dayLabel: string;
   days: string[];
   defaultDayIdx: number;
@@ -168,6 +170,12 @@ export interface FlowBookingConfig {
   defaultTimeIdx: number;
   confirmLabel: string;
   replyPrefix: string;
+}
+
+export interface TrustPillar {
+  icon: "message" | "layers" | "shield";
+  title: string;
+  text: string;
 }
 
 export interface IndustryDemoConfig {
@@ -179,6 +187,11 @@ export interface IndustryDemoConfig {
   heroTitleA: string;
   heroTitleB: string;
   heroLead: string;
+  /** Natural Romanian name shown on the dark middle node and Scene 6 header */
+  assistantName: string;
+  assistantSub: string;
+  /** Default laptop tab opened on load */
+  defaultTool: ToolTabKey;
   business: {
     name: string;
     shortName: string;
@@ -188,6 +201,8 @@ export interface IndustryDemoConfig {
     locationAddress: string;
     avatarBg: string;
   };
+  pillars: [TrustPillar, TrustPillar, TrustPillar];
+  ctaToolsPrompt: string;
   whatsappCtaText: string;
   whatsappPrefill: string;
   emailSubject: string;

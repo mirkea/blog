@@ -414,6 +414,14 @@ export default function PhoneFrame({
                     <span>▾</span>
                   </div>
                 </div>
+                {config.flowBooking.extraFieldLabel && config.flowBooking.extraFieldValue && (
+                  <div>
+                    <div className="fd-fl">{config.flowBooking.extraFieldLabel}</div>
+                    <div className="fd-select-box">
+                      <span>{config.flowBooking.extraFieldValue}</span>
+                    </div>
+                  </div>
+                )}
                 <div>
                   <div className="fd-fl">{config.flowBooking.dayLabel}</div>
                   <div className="fd-pills">

@@ -1034,6 +1034,36 @@
   font-size: 9.5px;
 }
 
+/* Mobile-only live sync banner right under the phone */
+.fd-mobile-sync {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .fd-mobile-sync {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+    max-width: 372px;
+  }
+}
+
+.fd-mobile-sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  flex-shrink: 0;
+}
+
 /* Controls under the phone */
 .fd-phone-controls {
   width: 100%;

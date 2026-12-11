@@ -11,9 +11,11 @@ import PhoneFrame, {
 } from "./PhoneFrame";
 import "./front-desk.css";
 
+type AutoplayMode = "off" | "scene" | "all";
+
 interface Props {
   config: IndustryDemoConfig;
-  defaultAutoplay?: boolean;
+  defaultAutoplayMode?: AutoplayMode;
 }
 
 type ConnDir = "idle" | "up" | "down";
@@ -46,13 +48,17 @@ function buildInitialRows(config: IndustryDemoConfig, sceneIdx: number): Booking
     .filter((r): r is BookingRow => r !== null);
 }
 
-export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props) {
+export default function FrontDeskDemo({
+  config,
+  defaultAutoplayMode = "scene",
+}: Props) {
   const [sceneIdx, setSceneIdx] = useState(0);
-  const [activeTool, setActiveTool] = useState<ToolTabKey>("sheets");
-  const [autoplay, setAutoplay] = useState(defaultAutoplay);
+  const [activeTool, setActiveTool] = useState<ToolTabKey>(config.defaultTool);
+  const [autoplayMode, setAutoplayMode] = useState<AutoplayMode>(defaultAutoplayMode);
 
   const [rows, setRows] = useState<BookingRow[]>(() => buildInitialRows(config, 0));
   const [flashRowId, setFlashRowId] = useState<string | null>(null);
+  const [mobileSyncNote, setMobileSyncNote] = useState<string | null>(null);
   const [clock, setClock] = useState(config.scenes[0].clock);
   const [messages, setMessages] = useState<RenderedMessage[]>([]);
   const [botTyping, setBotTyping] = useState(false);
@@ -84,10 +90,12 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
   const flashTimerRef = useRef<number | null>(null);
   const stepIdxRef = useRef(0);
   const sceneIdxRef = useRef(0);
-  const autoplayRef = useRef(defaultAutoplay);
+  const autoplayModeRef = useRef<AutoplayMode>(defaultAutoplayMode);
   const waitingActionRef = useRef<(() => void) | null>(null);
   const pendingSheetDoneRef = useRef<((val?: string) => void) | null>(null);
   const msgCounterRef = useRef(0);
+
+  const isAutoActive = () => autoplayModeRef.current !== "off";
 
   const clearMainTimer = () => {
     if (timerRef.current !== null) {
@@ -95,6 +103,11 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
       timerRef.current = null;
     }
   };
+
+  const setMode = useCallback((mode: AutoplayMode) => {
+    autoplayModeRef.current = mode;
+    setAutoplayMode(mode);
+  }, []);
 
   const showToast = useCallback((text: string) => {
     setToastText(text);
@@ -175,18 +188,27 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
         setWaitingHint(null);
         waitingActionRef.current = null;
 
-        if (autoplayRef.current) {
-          // On Scene 1, smoothly showcase Calendar and Niche CRM before moving to Scene 2
+        // "scene" mode plays Scene 1 smoothly, then pauses cleanly so the visitor can read or explore
+        if (autoplayModeRef.current === "scene") {
+          setMode("off");
+          return;
+        }
+
+        // "all" mode loops continuously across all 6 scenes (ideal for video capture)
+        if (autoplayModeRef.current === "all") {
           if (sceneIdxRef.current === 0) {
+            const sequence: ToolTabKey[] = (
+              ["sheets", "calendar", "crm"] as ToolTabKey[]
+            ).filter((k) => k !== config.defaultTool);
             schedule(() => {
-              if (myRun !== runIdRef.current || !autoplayRef.current) return;
-              setActiveTool("calendar");
+              if (myRun !== runIdRef.current || autoplayModeRef.current !== "all") return;
+              setActiveTool(sequence[0]);
               schedule(() => {
-                if (myRun !== runIdRef.current || !autoplayRef.current) return;
-                setActiveTool("crm");
+                if (myRun !== runIdRef.current || autoplayModeRef.current !== "all") return;
+                setActiveTool(sequence[1]);
                 schedule(() => {
-                  if (myRun !== runIdRef.current || !autoplayRef.current) return;
-                  setActiveTool("sheets");
+                  if (myRun !== runIdRef.current || autoplayModeRef.current !== "all") return;
+                  setActiveTool(config.defaultTool);
                   startSceneRef.current(1);
                 }, 1700);
               }, 1700);
@@ -197,7 +219,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
                 ? 0
                 : sceneIdxRef.current + 1;
             schedule(() => {
-              if (myRun !== runIdRef.current || !autoplayRef.current) return;
+              if (myRun !== runIdRef.current || autoplayModeRef.current !== "all") return;
               startSceneRef.current(nextIdx);
             }, 2200);
           }
@@ -236,7 +258,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
             tools: true,
           });
         }
-        go(450);
+        go(480);
         return;
       }
 
@@ -272,8 +294,11 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
           });
         });
         triggerFlash(step.rowId);
-        if (step.toast) showToast(step.toast);
-        go(850);
+        if (step.toast) {
+          showToast(step.toast);
+          setMobileSyncNote(step.toast);
+        }
+        go(900);
         return;
       }
 
@@ -290,7 +315,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
           quote: step.quote,
           clock: msgClock,
         });
-        go(550);
+        go(600);
         return;
       }
 
@@ -305,7 +330,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
           charIdx = Math.min(full.length, charIdx + stepSize);
           setComposerText(full.slice(0, charIdx));
           if (charIdx < full.length) {
-            schedule(tick, 40);
+            schedule(tick, 42);
           } else {
             schedule(() => {
               if (myRun !== runIdRef.current) return;
@@ -315,8 +340,8 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
                 ai: true,
               });
               appendMessage({ kind: "me", text: full, clock: msgClock });
-              go(500);
-            }, 320);
+              go(520);
+            }, 340);
           }
         };
         schedule(tick, 320);
@@ -327,12 +352,13 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
         const msgClock = step.clock || scene.clock;
         setClock(msgClock);
         setBotTyping(true);
-        const typingMs = step.text && step.text.length > 85 ? 850 : 580;
+        const typingMs = step.text && step.text.length > 85 ? 880 : 600;
+        const autoTapDelay = autoplayModeRef.current === "scene" ? 1500 : 1250;
 
         schedule(() => {
           if (myRun !== runIdRef.current) return;
           setBotTyping(false);
-          pulseConn("c1", "up", step.connLabel || "Raspuns agent", {
+          pulseConn("c1", "up", step.connLabel || "Raspuns automat", {
             wa: true,
             ai: true,
           });
@@ -354,7 +380,6 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
             openPdf: step.openPdf,
           });
 
-          // Interactive pause points
           if (step.flow) {
             const trigger = () => {
               if (myRun !== runIdRef.current) return;
@@ -366,19 +391,19 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
               pendingSheetDoneRef.current = () => {
                 if (myRun !== runIdRef.current) return;
                 setOverlay({ type: "none" });
-                go(250);
+                go(260);
               };
-              if (autoplayRef.current) {
+              if (isAutoActive()) {
                 schedule(() => {
-                  if (myRun !== runIdRef.current || !autoplayRef.current) return;
+                  if (myRun !== runIdRef.current || !isAutoActive()) return;
                   pendingSheetDoneRef.current?.();
-                }, 1450);
+                }, 1550);
               }
             };
             setWaitingMsgId(msgId);
             setWaitingHint("Apasa butonul care pulseaza ca sa confirmi ora");
             waitingActionRef.current = trigger;
-            if (autoplayRef.current) schedule(trigger, 1250);
+            if (isAutoActive()) schedule(trigger, autoTapDelay);
             return;
           }
 
@@ -402,9 +427,9 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
                 appendMessage({ kind: "me", text: reply, clock: msgClock });
                 go(500);
               };
-              if (autoplayRef.current) {
+              if (isAutoActive()) {
                 schedule(() => {
-                  if (myRun !== runIdRef.current || !autoplayRef.current) return;
+                  if (myRun !== runIdRef.current || !isAutoActive()) return;
                   pendingSheetDoneRef.current?.(listCfg.replyText);
                 }, 1450);
               }
@@ -412,7 +437,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
             setWaitingMsgId(msgId);
             setWaitingHint("Deschide lista si alege noua ora");
             waitingActionRef.current = trigger;
-            if (autoplayRef.current) schedule(trigger, 1250);
+            if (isAutoActive()) schedule(trigger, autoTapDelay);
             return;
           }
 
@@ -429,13 +454,13 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
                 setOverlay({ type: "none" });
                 go(400);
               };
-              if (autoplayRef.current) {
+              if (isAutoActive()) {
                 schedule(() => {
-                  if (myRun !== runIdRef.current || !autoplayRef.current) return;
+                  if (myRun !== runIdRef.current || !isAutoActive()) return;
                   const body = document.querySelector(".fd-pdf-body");
                   if (body) body.scrollTo({ top: body.scrollHeight, behavior: "smooth" });
                   schedule(() => {
-                    if (myRun !== runIdRef.current || !autoplayRef.current) return;
+                    if (myRun !== runIdRef.current || !isAutoActive()) return;
                     pendingSheetDoneRef.current?.();
                   }, 2200);
                 }, 2000);
@@ -444,7 +469,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
             setWaitingMsgId(msgId);
             setWaitingHint("Apasa pe raportul PDF ca sa il rasfoiesti");
             waitingActionRef.current = trigger;
-            if (autoplayRef.current) schedule(trigger, 1250);
+            if (isAutoActive()) schedule(trigger, autoTapDelay);
             return;
           }
 
@@ -462,7 +487,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
             setWaitingMsgId(msgId);
             setWaitingHint("Apasa butonul pentru recenzia Google");
             waitingActionRef.current = trigger;
-            if (autoplayRef.current) schedule(trigger, 1250);
+            if (isAutoActive()) schedule(trigger, autoTapDelay);
             return;
           }
 
@@ -492,18 +517,27 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
             setWaitingMsgId(msgId);
             setWaitingHint(`Apasa "${chosenLabel}" din chat pentru a continua`);
             waitingActionRef.current = trigger;
-            if (autoplayRef.current) schedule(trigger, 1250);
+            if (isAutoActive()) schedule(trigger, autoTapDelay);
             return;
           }
 
-          go(720);
+          go(750);
         }, typingMs);
         return;
       }
 
       go(250);
     },
-    [appendMessage, config, markResolved, pulseConn, schedule, showToast, triggerFlash],
+    [
+      appendMessage,
+      config,
+      markResolved,
+      pulseConn,
+      schedule,
+      setMode,
+      showToast,
+      triggerFlash,
+    ],
   );
 
   runNextStepRef.current = runNextStep;
@@ -522,6 +556,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
       setSceneIdx(idx);
       setRows(buildInitialRows(config, idx));
       setFlashRowId(null);
+      setMobileSyncNote(null);
       setClock(scene.clock);
       setMessages([]);
       setBotTyping(false);
@@ -550,14 +585,18 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
 
   startSceneRef.current = startScene;
 
-  // Initial mount: read ?autoplay=1, ?tool=..., and #hash
+  // Initial mount: read ?autoplay=0|1, ?tool=..., and #hash
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const autoParam = params.get("autoplay");
-    if (autoParam === "1" || autoParam === "true") {
-      autoplayRef.current = true;
-      setAutoplay(true);
+    if (autoParam === "1" || autoParam === "true" || autoParam === "all") {
+      setMode("all");
+    } else if (autoParam === "0" || autoParam === "false") {
+      setMode("off");
+    } else {
+      setMode(defaultAutoplayMode);
     }
+
     const toolParam = params.get("tool");
     if (toolParam === "sheets" || toolParam === "calendar" || toolParam === "crm") {
       setActiveTool(toolParam);
@@ -578,65 +617,70 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
       if (c2TimerRef.current !== null) window.clearTimeout(c2TimerRef.current);
       if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
     };
-  }, [config, startScene]);
+  }, [config, defaultAutoplayMode, setMode, startScene]);
 
-  const toggleAutoplay = () => {
-    const nextVal = !autoplayRef.current;
-    autoplayRef.current = nextVal;
-    setAutoplay(nextVal);
-
-    if (nextVal) {
-      if (waitingActionRef.current) {
-        schedule(() => waitingActionRef.current?.(), 350);
-      } else if (overlay.type !== "none" && pendingSheetDoneRef.current) {
-        schedule(() => pendingSheetDoneRef.current?.(), 700);
-      } else if (sceneDone) {
-        const nextIdx =
-          sceneIdxRef.current >= config.scenes.length - 1
-            ? 0
-            : sceneIdxRef.current + 1;
-        startScene(nextIdx);
+  const toggleFullAutoplay = () => {
+    if (autoplayModeRef.current !== "off") {
+      setMode("off");
+      if (waitingActionRef.current || overlay.type !== "none") {
+        clearMainTimer();
       }
-    } else if (waitingActionRef.current || overlay.type !== "none") {
-      clearMainTimer();
+      return;
+    }
+
+    setMode("all");
+    if (waitingActionRef.current) {
+      schedule(() => waitingActionRef.current?.(), 350);
+    } else if (overlay.type !== "none" && pendingSheetDoneRef.current) {
+      schedule(() => pendingSheetDoneRef.current?.(), 700);
+    } else if (sceneDone) {
+      const nextIdx =
+        sceneIdxRef.current >= config.scenes.length - 1
+          ? 0
+          : sceneIdxRef.current + 1;
+      startScene(nextIdx);
     }
   };
 
   const handleTabSelect = (idx: number) => {
-    if (autoplayRef.current) {
-      autoplayRef.current = false;
-      setAutoplay(false);
-    }
+    setMode("off");
     startScene(idx);
   };
 
-  const handleActionTap = () => {
-    if (autoplayRef.current) {
-      autoplayRef.current = false;
-      setAutoplay(false);
-      clearMainTimer();
+  const handleToolSelect = (tool: ToolTabKey) => {
+    if (autoplayModeRef.current === "all") {
+      setMode("off");
     }
+    setActiveTool(tool);
+  };
+
+  const handleActionTap = () => {
+    setMode("off");
+    clearMainTimer();
     waitingActionRef.current?.();
   };
 
   const handleFlowConfirm = () => {
+    setMode("off");
     clearMainTimer();
     pendingSheetDoneRef.current?.();
   };
 
   const handleListConfirm = (selectedLabel: string) => {
+    setMode("off");
     clearMainTimer();
     pendingSheetDoneRef.current?.(selectedLabel);
   };
 
   const handleCloseOverlay = () => {
+    setMode("off");
     clearMainTimer();
     setOverlay({ type: "none" });
-    // If closed without confirming, advance so user is never stuck
     pendingSheetDoneRef.current?.();
   };
 
   const handlePdfClose = () => {
+    setMode("off");
     clearMainTimer();
     pendingSheetDoneRef.current?.();
   };
@@ -645,9 +689,11 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
     if (waitingActionRef.current) {
       handleActionTap();
     } else if (overlay.type !== "none" && pendingSheetDoneRef.current) {
+      setMode("off");
       clearMainTimer();
       pendingSheetDoneRef.current();
     } else if (sceneDone) {
+      setMode("off");
       const nextIdx =
         sceneIdx >= config.scenes.length - 1 ? 0 : sceneIdx + 1;
       startScene(nextIdx);
@@ -657,6 +703,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
   const currentScene = config.scenes[sceneIdx];
   const isLastScene = sceneIdx >= config.scenes.length - 1;
   const nextScene = !isLastScene ? config.scenes[sceneIdx + 1] : null;
+  const playingNow = autoplayMode !== "off";
 
   return (
     <div className="fd-demo">
@@ -682,23 +729,23 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
 
         <button
           type="button"
-          className={`btn btn-sm fd-auto-btn ${autoplay ? "btn-primary" : "btn-secondary"}`}
-          onClick={toggleAutoplay}
-          aria-pressed={autoplay}
+          className={`btn btn-sm fd-auto-btn ${playingNow ? "btn-primary" : "btn-secondary"}`}
+          onClick={toggleFullAutoplay}
+          aria-pressed={playingNow}
         >
-          {autoplay ? (
+          {playingNow ? (
             <>
               <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z" />
               </svg>
-              <span>Pauza autoplay</span>
+              <span>Pauza</span>
             </>
           ) : (
             <>
               <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="currentColor" d="M8 5v14l11-7z" />
               </svg>
-              <span>Ruleaza automat</span>
+              <span>Ruleaza tot automat</span>
             </>
           )}
         </button>
@@ -727,8 +774,16 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
             onPdfClose={handlePdfClose}
           />
 
+          {/* Compact mobile-only sync confirmation right under the phone */}
+          {mobileSyncNote && (
+            <a href="#fd-tools" className="fd-mobile-sync">
+              <span className="fd-mobile-sync-dot" aria-hidden="true" />
+              <span>{mobileSyncNote} · Vezi mai jos ↓</span>
+            </a>
+          )}
+
           <div className="fd-phone-controls">
-            {waitingHint && !autoplay && (
+            {waitingHint && !playingNow && (
               <p className="fd-hint-line">
                 <span className="fd-hint-dot" aria-hidden="true" />
                 {waitingHint}
@@ -740,17 +795,14 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
                 type="button"
                 className="btn btn-secondary btn-sm"
                 onClick={() => {
-                  if (autoplayRef.current) {
-                    autoplayRef.current = false;
-                    setAutoplay(false);
-                  }
+                  setMode("off");
                   startScene(sceneIdx);
                 }}
               >
                 Reia scena
               </button>
 
-              {!autoplay && (waitingMsgId || overlay.type !== "none") && (
+              {!playingNow && (waitingMsgId || overlay.type !== "none") && (
                 <button
                   type="button"
                   className="btn btn-primary btn-sm"
@@ -760,7 +812,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
                 </button>
               )}
 
-              {sceneDone && !autoplay && (
+              {sceneDone && !playingNow && (
                 <button
                   type="button"
                   className="btn btn-primary btn-sm fd-next-pulse"
@@ -805,16 +857,14 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
             <span className="fd-conn-label">{c1.label}</span>
           </div>
 
-          {/* Node 2: AI Front Desk (dark Ink card) */}
+          {/* Node 2: Assistant (natural Romanian title, dark Ink card) */}
           <div className={`fd-node fd-node-ai ${activeNodes.ai ? "is-on" : ""}`}>
             <div className="fd-n-ico fd-ico-ai" aria-hidden="true">
               AI
             </div>
             <div className="fd-n-txt">
-              <div className="fd-n-title">Agent AI front desk</div>
-              <div className="fd-n-sub">
-                Raspunde pe tonul afacerii tale, verifica agenda si trimite remindere.
-              </div>
+              <div className="fd-n-title">{config.assistantName}</div>
+              <div className="fd-n-sub">{config.assistantSub}</div>
               <div className="fd-caption">
                 {caption.text ? (
                   <>
@@ -839,7 +889,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
           </div>
 
           {/* Node 3: Your tools + Laptop Mock */}
-          <div className="fd-tools-node">
+          <div className="fd-tools-node" id="fd-tools">
             <div className="fd-tools-head">
               <div className="fd-n-ico fd-ico-tools" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -871,7 +921,7 @@ export default function FrontDeskDemo({ config, defaultAutoplay = false }: Props
             <LaptopMock
               config={config}
               activeTool={activeTool}
-              onSelectTool={setActiveTool}
+              onSelectTool={handleToolSelect}
               rows={rows}
               flashRowId={flashRowId}
               highlighted={activeNodes.tools}
