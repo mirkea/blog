@@ -103,39 +103,71 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
     <!-- Human credibility + Sandbox Demo CTA -->
     <section class="section !py-14 sm:!py-20">
       <div class="wrap space-y-6">
-        <div class="card flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
-          <img
-            src={`${base}profile.webp`}
-            alt="Mircea Braescu"
-            width="72"
-            height="72"
-            class="size-16 shrink-0 rounded-full object-cover sm:size-[72px]"
-          />
-          <div class="min-w-0 flex-1">
-            <p class="heading text-lg">Cine construieste asta</p>
-            <p class="body mt-1.5 text-[0.98rem]">
-              Sunt Mircea Braescu. Am 20 de ani in software si 10 in product management (fost
-              delivery PM pe verified.eu, vanduta pentru 31 mil. EUR). Lucrez direct cu tine din
-              Bucuresti, conform GDPR, fara agentii intermediare. Facturez prin MIRKEA INTERACTIVE
-              S.R.L., CUI 50876040.
-            </p>
-            <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-              <a
-                href={linkedin}
-                target="_blank"
-                rel="noopener"
-                class="link-underline inline-flex items-center gap-1 font-medium"
-              >
-                <span>LinkedIn</span>
-                <Icon name="arrow-up-right" class="size-3.5" />
-              </a>
-              <a
-                href={`${base}servicii`}
-                class="link-underline inline-flex items-center gap-1 font-medium"
-              >
-                <span>Alte proiecte si servicii</span>
-                <Icon name="arrow-right" class="size-3.5" />
-              </a>
+        <div class="card">
+          <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-7">
+            <img
+              src={`${base}profile.webp`}
+              alt="Mircea Braescu"
+              width="80"
+              height="80"
+              class="size-16 shrink-0 rounded-full object-cover sm:size-20"
+            />
+            <div class="min-w-0 flex-1">
+              <p class="eyebrow text-sm">Cine construieste asta</p>
+              <h2 class="heading mt-1 text-2xl">
+                Mircea Braescu · 20 de ani in software, 10 in product management
+              </h2>
+              <p class="body mt-2 max-w-3xl text-[0.98rem]">
+                Product manager, designer si programator: construiesc sisteme reale cap-coada, de
+                la prima discutie pana la implementare, fara intermediari.
+              </p>
+
+              <div class="mt-6 grid gap-4 md:grid-cols-3">
+                <div class="rounded-[var(--radius-tile)] bg-canvas p-4">
+                  <p class="text-sm font-semibold text-ink">Construit deja pentru Arabia Saudita</p>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-2">
+                    Nu pornim de la zero: acelasi sistem de receptie pe WhatsApp este construit si
+                    in pilot pentru clinici din Arabia Saudita, adaptat acum la piata din Romania.
+                  </p>
+                </div>
+                <div class="rounded-[var(--radius-tile)] bg-canvas p-4">
+                  <p class="text-sm font-semibold text-ink">Produse livrate cap-coada</p>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-2">
+                    Fost delivery PM pe verified.eu (vanduta pentru 31 mil. EUR) si CPO intr-un
+                    studio nordic. Pe cont propriu am lansat{" "}
+                    <a href="https://carvuu.com" target="_blank" rel="noopener" class="link-underline">Carvuu</a>,{" "}
+                    <a href="https://acomag.ro" target="_blank" rel="noopener" class="link-underline">AcoMag</a>{" "}
+                    si{" "}
+                    <a href="https://kutaway.com" target="_blank" rel="noopener" class="link-underline">Kutaway</a>.
+                  </p>
+                </div>
+                <div class="rounded-[var(--radius-tile)] bg-canvas p-4">
+                  <p class="text-sm font-semibold text-ink">Lucrezi direct cu mine</p>
+                  <p class="mt-1 text-sm leading-relaxed text-ink-2">
+                    Din Bucuresti, conform GDPR, fara agentii intermediare sau oameni de vanzari.
+                    Facturez prin MIRKEA INTERACTIVE S.R.L., CUI 50876040.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+                <a
+                  href={linkedin}
+                  target="_blank"
+                  rel="noopener"
+                  class="link-underline inline-flex items-center gap-1 font-medium"
+                >
+                  <span>Profil LinkedIn</span>
+                  <Icon name="arrow-up-right" class="size-3.5" />
+                </a>
+                <a
+                  href={`${base}servicii`}
+                  class="link-underline inline-flex items-center gap-1 font-medium"
+                >
+                  <span>Servicii si alte proiecte</span>
+                  <Icon name="arrow-right" class="size-3.5" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
