@@ -32,7 +32,7 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
     <!-- Top bar + compact hero -->
     <section class="section section-surface !pt-6 !pb-10 sm:!pt-8 sm:!pb-14">
       <div class="wrap">
-        <header class="flex flex-wrap items-center gap-3 sm:gap-4">
+        <header class="flex items-center justify-between gap-3">
           <a
             href={base}
             class="flex shrink-0 items-center text-ink"
@@ -43,13 +43,7 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
               set:html={logoRaw}
             />
           </a>
-          <span
-            id="demo-hero-pill"
-            class="pill pill-float pill-dot fd-hero-pill order-last sm:order-none"
-          >
-            {config.nichePill}
-          </span>
-          <div class="ml-auto flex items-center gap-2">
+          <div class="flex items-center gap-2">
             <ThemeToggle />
             <a
               href={waHref}
@@ -66,7 +60,13 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
           </div>
         </header>
 
-        <div class="mt-10 max-w-4xl sm:mt-12">
+        <div class="mt-8 max-w-4xl sm:mt-10">
+          <span
+            id="demo-hero-pill"
+            class="pill pill-float pill-dot fd-hero-pill mb-4"
+          >
+            {config.nichePill}
+          </span>
           <h1 class="title">
             <span class="block">{config.heroTitleA}</span>
             <span class="tone-2 block">{config.heroTitleB}</span>
