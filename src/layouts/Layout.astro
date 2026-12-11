@@ -19,6 +19,8 @@ export interface Props {
   wide?: boolean;
   // Keep the page out of search engines (the /ui dev page)
   noindex?: boolean;
+  // Skip Meta Ads pixel + consent bar on standalone non-ad landing pages (e.g. /demo/*)
+  noMetaPixel?: boolean;
 }
 
 const {
@@ -28,6 +30,7 @@ const {
   landing = false,
   wide = false,
   noindex = false,
+  noMetaPixel = false,
 } = Astro.props;
 const base = import.meta.env.BASE_URL;
 ---
@@ -181,7 +184,7 @@ const base = import.meta.env.BASE_URL;
       )
     }
     {
-      landing && (
+      landing && !noMetaPixel && (
         <div
           id="consent-bar"
           hidden
@@ -204,7 +207,7 @@ const base = import.meta.env.BASE_URL;
       )
     }
     {
-      landing && (
+      landing && !noMetaPixel && (
         <script is:inline>
           // Meta pixel on landing pages only, and only after the visitor accepts (EU cookie consent).
           (function () {
