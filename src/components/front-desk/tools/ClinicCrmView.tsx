@@ -24,11 +24,16 @@ export default function ClinicCrmView({ config, rows, flashRowId }: Props) {
       </div>
 
       <div className="fd-table-scroll">
-        <table className="fd-crm-table">
+        <table className="fd-crm-table fd-crm-clinic-table">
           <thead>
             <tr>
-              {config.columns.map((col) => (
-                <th key={col}>{col}</th>
+              {config.columns.map((col, idx) => (
+                <th
+                  key={col}
+                  className={idx === 2 || idx === 3 ? "fd-crm-hide-sm" : undefined}
+                >
+                  {col}
+                </th>
               ))}
             </tr>
           </thead>
@@ -45,9 +50,14 @@ export default function ClinicCrmView({ config, rows, flashRowId }: Props) {
                       {row.time ? ` · ${row.time}` : ""}
                     </div>
                   </td>
-                  <td>{row.crm.col2}</td>
-                  <td>{row.crm.col3}</td>
                   <td>
+                    <div className="fd-crm-proc">{row.crm.col2}</div>
+                    <div className="fd-crm-mobile-meta">
+                      {row.crm.col3} · {row.crm.col4}
+                    </div>
+                  </td>
+                  <td className="fd-crm-hide-sm">{row.crm.col3}</td>
+                  <td className="fd-crm-hide-sm">
                     <span className="fd-crm-tag">{row.crm.col4}</span>
                   </td>
                   <td>

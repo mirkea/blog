@@ -200,8 +200,8 @@ export const cliniciDemo: IndustryDemoConfig = {
     },
     elena2: {
       id: "elena2",
-      date: "Lun 18 mai",
-      dayIndex: 0,
+      date: "Mie 20 mai",
+      dayIndex: 2,
       time: "12:00",
       durationMin: 45,
       client: "Elena Radu",
@@ -407,12 +407,12 @@ export const cliniciDemo: IndustryDemoConfig = {
         elena: { status: "followup" },
       },
       steps: [
-        { t: "day", text: "Duminica, 17 mai" },
+        { t: "day", text: "Luni, 18 mai" },
         {
           t: "log",
           read: true,
           connLabel: "Verifica planurile neprogramate",
-          text: "11:30: au trecut 3 zile de cand pacienta a primit planul de tratament si nu a programat consultul urmator.",
+          text: "11:30: au trecut 3 zile lucratoare de cand pacienta a primit planul de tratament si nu a programat consultul urmator.",
         },
         {
           t: "out",
@@ -423,16 +423,16 @@ export const cliniciDemo: IndustryDemoConfig = {
         },
         {
           t: "type",
-          text: "Cat dureaza consultul pentru plan si aveti liber luni la pranz?",
+          text: "Cat dureaza consultul pentru plan si aveti liber miercuri la pranz?",
         },
         {
           t: "log",
           ai: true,
-          text: "Asistentul a raspuns din informatiile clinicii si a verificat disponibilitatea de luni la 12:00.",
+          text: "Asistentul a raspuns din informatiile clinicii si a verificat disponibilitatea de miercuri la 12:00.",
         },
         {
           t: "out",
-          text: "Consultul dureaza 30-45 de minute, iar Luni, 18 mai, avem liber la 12:00 cu Dr. Ana Ionescu. Doriti sa il trecem in agenda?",
+          text: "Consultul dureaza 30-45 de minute, iar Miercuri, 20 mai, avem liber la 12:00 cu Dr. Ana Ionescu. Doriti sa il trecem in agenda?",
           btns: ["Da, programati-ma", "Vorbesc cu receptia"],
           pick: 0,
         },
@@ -441,7 +441,7 @@ export const cliniciDemo: IndustryDemoConfig = {
           action: "add",
           rowId: "elena2",
           connLabel: "Adauga vizita in agenda",
-          toast: "Consult adaugat: Lun 18 mai, 12:00",
+          toast: "Consult adaugat: Mie 20 mai, 12:00",
         },
         {
           t: "sync",
@@ -452,7 +452,7 @@ export const cliniciDemo: IndustryDemoConfig = {
         },
         {
           t: "out",
-          text: "Multumim! V-am programat Luni, 18 mai, la 12:00 cu Dr. Ana Ionescu. Va asteptam la clinica.",
+          text: "Multumim! V-am programat Miercuri, 20 mai, la 12:00 cu Dr. Ana Ionescu. Va asteptam la clinica.",
         },
       ],
     },
