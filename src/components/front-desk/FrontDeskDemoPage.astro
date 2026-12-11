@@ -77,14 +77,14 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
     </section>
 
     <!-- Interactive Demo Stage -->
-    <section class="section !py-10 sm:!py-14">
+    <section class="section !py-10 sm:!py-14" data-track-view="demo-stage">
       <div class="wrap">
         <FrontDeskDemo client:load config={config} />
       </div>
     </section>
 
     <!-- Niche-tailored trust pillars -->
-    <section class="section section-surface !py-12 sm:!py-16">
+    <section class="section section-surface !py-12 sm:!py-16" data-track-view="demo-pillars">
       <div class="wrap">
         <div class="grid gap-6 md:grid-cols-3">
           {
@@ -103,7 +103,7 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
     <!-- Human credibility + Sandbox Demo CTA -->
     <section class="section !py-14 sm:!py-20">
       <div class="wrap space-y-6">
-        <div class="card">
+        <div class="card" data-track-view="demo-profile">
           <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-7">
             <img
               src={`${base}profile.webp`}
@@ -127,7 +127,8 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
                   <p class="text-sm font-semibold text-ink">Construit deja pentru Arabia Saudita</p>
                   <p class="mt-1 text-sm leading-relaxed text-ink-2">
                     Nu pornim de la zero: acelasi sistem de receptie pe WhatsApp este construit si
-                    in pilot pentru clinici din Arabia Saudita, adaptat acum la piata din Romania.
+                    in pilot pentru clinici si afaceri de servicii din Arabia Saudita, adaptat acum
+                    la piata din Romania.
                   </p>
                 </div>
                 <div class="rounded-[var(--radius-tile)] bg-canvas p-4">
@@ -135,10 +136,33 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
                   <p class="mt-1 text-sm leading-relaxed text-ink-2">
                     Fost delivery PM pe verified.eu (vanduta pentru 31 mil. EUR) si CPO intr-un
                     studio nordic. Pe cont propriu am lansat{" "}
-                    <a href="https://carvuu.com" target="_blank" rel="noopener" class="link-underline">Carvuu</a>,{" "}
-                    <a href="https://acomag.ro" target="_blank" rel="noopener" class="link-underline">AcoMag</a>{" "}
-                    si{" "}
-                    <a href="https://kutaway.com" target="_blank" rel="noopener" class="link-underline">Kutaway</a>.
+                    <a
+                      href="https://carvuu.com"
+                      target="_blank"
+                      rel="noopener"
+                      data-umami-event="demo-profile-link"
+                      data-umami-event-target="carvuu"
+                      data-umami-event-niche={config.key}
+                      class="link-underline"
+                    >Carvuu</a> (aplicatie auto),{" "}
+                    <a
+                      href="https://acomag.ro"
+                      target="_blank"
+                      rel="noopener"
+                      data-umami-event="demo-profile-link"
+                      data-umami-event-target="acomag"
+                      data-umami-event-niche={config.key}
+                      class="link-underline"
+                    >AcoMag</a> (magazin online) si{" "}
+                    <a
+                      href="https://kutaway.com"
+                      target="_blank"
+                      rel="noopener"
+                      data-umami-event="demo-profile-link"
+                      data-umami-event-target="kutaway"
+                      data-umami-event-niche={config.key}
+                      class="link-underline"
+                    >Kutaway</a>.
                   </p>
                 </div>
                 <div class="rounded-[var(--radius-tile)] bg-canvas p-4">
@@ -155,6 +179,9 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
                   href={linkedin}
                   target="_blank"
                   rel="noopener"
+                  data-umami-event="demo-profile-link"
+                  data-umami-event-target="linkedin"
+                  data-umami-event-niche={config.key}
                   class="link-underline inline-flex items-center gap-1 font-medium"
                 >
                   <span>Profil LinkedIn</span>
@@ -162,6 +189,9 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
                 </a>
                 <a
                   href={`${base}servicii`}
+                  data-umami-event="demo-profile-link"
+                  data-umami-event-target="servicii"
+                  data-umami-event-niche={config.key}
                   class="link-underline inline-flex items-center gap-1 font-medium"
                 >
                   <span>Servicii si alte proiecte</span>
@@ -172,7 +202,7 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
           </div>
         </div>
 
-        <div class="card card-ink">
+        <div class="card card-ink" data-track-view="demo-cta">
           <div class="max-w-3xl">
             <p class="pill pill-quiet mb-4">Demo gratuit pe lista ta de servicii</p>
             <h2 class="title-sm">
@@ -222,7 +252,7 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
     </div>
   </footer>
 
-  <!-- Hybrid URL personalization: ?firma=Name personalizes only the outer hero pill and CTA prefill -->
+  <!-- Hybrid URL personalization: ?firma=Name personalizes only the outer hero pill, CTAs, and Umami metadata -->
   <script
     is:inline
     define:vars={{
@@ -248,6 +278,7 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
         encodeURIComponent(baseWaPrefill + " (" + firma + ")");
       document.querySelectorAll("[data-demo-wa]").forEach(function (el) {
         el.setAttribute("href", customWa);
+        el.setAttribute("data-umami-event-firma", firma);
       });
 
       var customMail =
@@ -259,6 +290,7 @@ const mailHref = `mailto:${email}?subject=${encodeURIComponent(config.emailSubje
         encodeURIComponent(baseEmailBody + "\nFirma: " + firma + "\n");
       document.querySelectorAll("[data-demo-mail]").forEach(function (el) {
         el.setAttribute("href", customMail);
+        el.setAttribute("data-umami-event-firma", firma);
       });
     })();
   </script>

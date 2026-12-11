@@ -94,6 +94,24 @@ export default function FrontDeskDemo({
   const waitingActionRef = useRef<(() => void) | null>(null);
   const pendingSheetDoneRef = useRef<((val?: string) => void) | null>(null);
   const msgCounterRef = useRef(0);
+  const firmaRef = useRef<string | null>(null);
+
+  const trackDemo = useCallback(
+    (event: string, extra?: Record<string, string | number | boolean>) => {
+      try {
+        const w = window as unknown as {
+          umami?: { track?: (name: string, data?: Record<string, unknown>) => void };
+        };
+        if (!w.umami?.track) return;
+        const payload: Record<string, unknown> = { niche: config.key, ...extra };
+        if (firmaRef.current) payload.firma = firmaRef.current;
+        w.umami.track(event, payload);
+      } catch {
+        // Ignore analytics errors
+      }
+    },
+    [config.key],
+  );
 
   const isAutoActive = () => autoplayModeRef.current !== "off";
 
@@ -585,9 +603,14 @@ export default function FrontDeskDemo({
 
   startSceneRef.current = startScene;
 
-  // Initial mount: read ?autoplay=0|1, ?tool=..., and #hash
+  // Initial mount: read ?autoplay=0|1, ?tool=..., ?firma=..., and #hash
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const rawFirma = (params.get("firma") || params.get("pentru") || "").trim();
+    if (rawFirma) {
+      firmaRef.current = rawFirma.replace(/\s+/g, " ").slice(0, 60);
+    }
+
     const autoParam = params.get("autoplay");
     if (autoParam === "1" || autoParam === "true" || autoParam === "all") {
       setMode("all");
@@ -620,7 +643,9 @@ export default function FrontDeskDemo({
   }, [config, defaultAutoplayMode, setMode, startScene]);
 
   const toggleFullAutoplay = () => {
+    const sceneKey = config.scenes[sceneIdxRef.current]?.key || "";
     if (autoplayModeRef.current !== "off") {
+      trackDemo("demo-autoplay", { state: "pause", scene: sceneKey });
       setMode("off");
       if (waitingActionRef.current || overlay.type !== "none") {
         clearMainTimer();
@@ -628,6 +653,7 @@ export default function FrontDeskDemo({
       return;
     }
 
+    trackDemo("demo-autoplay", { state: "start", scene: sceneKey });
     setMode("all");
     if (waitingActionRef.current) {
       schedule(() => waitingActionRef.current?.(), 350);
@@ -643,30 +669,53 @@ export default function FrontDeskDemo({
   };
 
   const handleTabSelect = (idx: number) => {
+    trackDemo("demo-scene-tab", {
+      scene: config.scenes[idx]?.key || "",
+      from_scene: config.scenes[sceneIdxRef.current]?.key || "",
+    });
     setMode("off");
     startScene(idx);
   };
 
   const handleToolSelect = (tool: ToolTabKey) => {
+    trackDemo("demo-tool-tab", {
+      tool,
+      scene: config.scenes[sceneIdxRef.current]?.key || "",
+    });
     if (autoplayModeRef.current === "all") {
       setMode("off");
     }
     setActiveTool(tool);
   };
 
-  const handleActionTap = () => {
+  const handleActionTap = (
+    _msgId: string,
+    actionType: "btn" | "flow" | "list" | "cta" | "pdf",
+  ) => {
+    trackDemo("demo-chat-tap", {
+      action: actionType,
+      scene: config.scenes[sceneIdxRef.current]?.key || "",
+    });
     setMode("off");
     clearMainTimer();
     waitingActionRef.current?.();
   };
 
   const handleFlowConfirm = () => {
+    trackDemo("demo-sheet-confirm", {
+      sheet: "booking",
+      scene: config.scenes[sceneIdxRef.current]?.key || "",
+    });
     setMode("off");
     clearMainTimer();
     pendingSheetDoneRef.current?.();
   };
 
   const handleListConfirm = (selectedLabel: string) => {
+    trackDemo("demo-sheet-confirm", {
+      sheet: "list",
+      scene: config.scenes[sceneIdxRef.current]?.key || "",
+    });
     setMode("off");
     clearMainTimer();
     pendingSheetDoneRef.current?.(selectedLabel);
@@ -680,22 +729,34 @@ export default function FrontDeskDemo({
   };
 
   const handlePdfClose = () => {
+    trackDemo("demo-pdf-close", {
+      scene: config.scenes[sceneIdxRef.current]?.key || "",
+    });
     setMode("off");
     clearMainTimer();
     pendingSheetDoneRef.current?.();
   };
 
   const handleNextStepButton = () => {
+    const sceneKey = config.scenes[sceneIdxRef.current]?.key || "";
     if (waitingActionRef.current) {
-      handleActionTap();
+      trackDemo("demo-next", { kind: "step", scene: sceneKey });
+      setMode("off");
+      clearMainTimer();
+      waitingActionRef.current();
     } else if (overlay.type !== "none" && pendingSheetDoneRef.current) {
+      trackDemo("demo-next", { kind: "step", scene: sceneKey });
       setMode("off");
       clearMainTimer();
       pendingSheetDoneRef.current();
     } else if (sceneDone) {
+      const isLoop = sceneIdx >= config.scenes.length - 1;
+      trackDemo("demo-next", {
+        kind: isLoop ? "loop" : "scene",
+        scene: sceneKey,
+      });
       setMode("off");
-      const nextIdx =
-        sceneIdx >= config.scenes.length - 1 ? 0 : sceneIdx + 1;
+      const nextIdx = isLoop ? 0 : sceneIdx + 1;
       startScene(nextIdx);
     }
   };
@@ -776,7 +837,13 @@ export default function FrontDeskDemo({
 
           {/* Compact mobile-only sync confirmation right under the phone */}
           {mobileSyncNote && (
-            <a href="#fd-tools" className="fd-mobile-sync">
+            <a
+              href="#fd-tools"
+              className="fd-mobile-sync"
+              onClick={() =>
+                trackDemo("demo-mobile-sync-jump", { scene: currentScene.key })
+              }
+            >
               <span className="fd-mobile-sync-dot" aria-hidden="true" />
               <span>{mobileSyncNote} · Vezi mai jos ↓</span>
             </a>
@@ -795,6 +862,7 @@ export default function FrontDeskDemo({
                 type="button"
                 className="btn btn-secondary btn-sm"
                 onClick={() => {
+                  trackDemo("demo-restart", { scene: currentScene.key });
                   setMode("off");
                   startScene(sceneIdx);
                 }}

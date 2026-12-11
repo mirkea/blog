@@ -65,7 +65,7 @@ export const saloaneDemo: IndustryDemoConfig = {
       { short: "Vin", num: "15" },
       { short: "Sam", num: "16" },
     ],
-    hours: ["10:00", "11:00", "13:00", "15:00", "17:00"],
+    hours: ["09:00", "11:00", "13:00", "15:00", "17:00"],
   },
   crm: {
     tabLabel: "Mero / Fresha",
