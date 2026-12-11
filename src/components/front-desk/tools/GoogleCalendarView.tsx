@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import type { BookingRow, IndustryDemoConfig } from "../../../data/front-desk/types";
 import { STATUS_META } from "../status";
 
@@ -16,6 +17,7 @@ function parseMinutes(hhmm: string): number {
 }
 
 export default function GoogleCalendarView({ config, rows, flashRowId }: Props) {
+  const gridWrapRef = useRef<HTMLDivElement>(null);
   const scheduled = rows.filter((r) => r.dayIndex !== null && r.time);
   const waitlistCount = rows.filter((r) => r.dayIndex === null).length;
 
@@ -23,6 +25,34 @@ export default function GoogleCalendarView({ config, rows, flashRowId }: Props) 
   const secondMin = parseMinutes(config.hours[1] || "11:00");
   const stepMin = Math.max(60, secondMin - firstMin);
   const totalHeight = config.hours.length * ROW_HEIGHT;
+
+  // On narrow screens (mobile tablet view), keep the active or earliest populated day in view
+  useEffect(() => {
+    const el = gridWrapRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth + 4) return;
+    const flashed = flashRowId
+      ? scheduled.find((r) => r.id === flashRowId)
+      : undefined;
+    const targetDay =
+      flashed?.dayIndex ??
+      scheduled.reduce<number | null>(
+        (min, r) =>
+          r.dayIndex !== null && (min === null || r.dayIndex < min)
+            ? r.dayIndex
+            : min,
+        null,
+      );
+    if (targetDay === null) return;
+    const timeColW = 44;
+    const dayCount = Math.max(1, config.days.length);
+    const colW = (el.scrollWidth - timeColW) / dayCount;
+    const desiredLeft = Math.max(0, Math.round(targetDay * colW - 8));
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    const targetLeft = Math.min(desiredLeft, maxScroll);
+    if (Math.abs(el.scrollLeft - targetLeft) > 8) {
+      el.scrollTo({ left: targetLeft, behavior: flashRowId ? "smooth" : "auto" });
+    }
+  }, [flashRowId, rows, config.days.length]);
 
   return (
     <div className="fd-tool-surface fd-gcal">
@@ -44,7 +74,7 @@ export default function GoogleCalendarView({ config, rows, flashRowId }: Props) 
         </div>
       </div>
 
-      <div className="fd-gcal-grid-wrap">
+      <div className="fd-gcal-grid-wrap" ref={gridWrapRef}>
         <div className="fd-gcal-days">
           <div className="fd-gcal-time-col" />
           {config.days.map((day, idx) => (

@@ -1208,7 +1208,7 @@
   color: var(--ink);
   border: 1px solid var(--line);
   box-shadow: var(--shadow-float);
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
 }
 
@@ -1582,15 +1582,19 @@
   }
 
   .fd-laptop-dots,
-  .fd-laptop-url {
+  .fd-laptop-label {
     display: none;
   }
 
-  .fd-laptop-label {
+  .fd-laptop-url {
+    display: inline-block;
     margin-left: 0;
-    font-size: 11.5px;
-    color: #5f6368;
-    text-align: center;
+    font-size: 11px;
+    padding: 2px 11px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .fd-tool-tabs {
@@ -1851,11 +1855,13 @@ tr.fd-flash td:not(.fd-rn) {
   display: flex;
   align-items: center;
   gap: 9px;
+  min-width: 0;
 }
 
 .fd-gcal-ico {
   width: 26px;
   height: 26px;
+  flex: 0 0 auto;
   border-radius: 6px;
   background: #1a73e8;
   color: #fff;
@@ -1879,6 +1885,7 @@ tr.fd-flash td:not(.fd-rn) {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex: 0 0 auto;
 }
 
 .fd-gcal-chip {
@@ -1887,6 +1894,7 @@ tr.fd-flash td:not(.fd-rn) {
   border-radius: 6px;
   border: 1px solid #dadce0;
   color: #3c4043;
+  white-space: nowrap;
 }
 
 .fd-gcal-wait {
@@ -1896,6 +1904,19 @@ tr.fd-flash td:not(.fd-rn) {
   background: var(--warn-bg);
   color: var(--warn);
   font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 639px) {
+  .fd-gcal-head {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .fd-gcal-meta {
+    width: 100%;
+    padding-left: 35px;
+  }
 }
 
 .fd-gcal-grid-wrap {
@@ -1906,6 +1927,13 @@ tr.fd-flash td:not(.fd-rn) {
   display: grid;
   grid-template-columns: 44px repeat(6, minmax(76px, 1fr));
   border-bottom: 1px solid #e4e6e8;
+  background: #fafbfc;
+}
+
+.fd-gcal-time-col {
+  position: sticky;
+  left: 0;
+  z-index: 3;
   background: #fafbfc;
 }
 
@@ -1943,6 +1971,10 @@ tr.fd-flash td:not(.fd-rn) {
 .fd-gcal-hours {
   display: flex;
   flex-direction: column;
+  position: sticky;
+  left: 0;
+  z-index: 3;
+  background: #ffffff;
 }
 
 .fd-gcal-hour-label {
@@ -2123,6 +2155,44 @@ tr.fd-flash td:not(.fd-rn) {
   font-size: 10.5px;
   color: #5f6368;
   margin-top: 1px;
+}
+
+.fd-crm-mobile-meta {
+  display: none;
+  font-size: 10px;
+  color: #5f6368;
+  margin-top: 2px;
+}
+
+@media (max-width: 639px) {
+  .fd-crm-pill {
+    display: none;
+  }
+
+  .fd-crm-clinic-table .fd-crm-hide-sm {
+    display: none;
+  }
+
+  .fd-crm-clinic-table .fd-crm-mobile-meta {
+    display: block;
+  }
+
+  .fd-crm-clinic-table th,
+  .fd-crm-clinic-table td {
+    padding: 8px 7px;
+    white-space: normal;
+  }
+
+  .fd-crm-clinic-table td:last-child,
+  .fd-crm-clinic-table th:last-child {
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .fd-crm-clinic-table .fd-st {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
 }
 
 .fd-crm-tag {
