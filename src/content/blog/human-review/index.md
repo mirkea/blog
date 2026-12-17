@@ -15,7 +15,7 @@ markdownBlocks: rendered
 
 We spend a lot of time writing rules and running evals on how our AI agents work with us, yet I'd never once asked them for rules on how I should work with them.
 
-Today that thought finally hit me: I keep setting up rules, guardrails, and evals for my agents, without ever asking what I can do for them in return. So I figured it was time for a Human Eval (no, not the OpenAI benchmark).
+Today that thought finally hit me: I keep setting up rules, guardrails, and evals for my agents, without ever asking what I can do for them in return. So I figured it was time for a Human Eval.
 
 ## A bit of context
 
@@ -33,7 +33,7 @@ It asked each project, got 13 answers back (12 projects plus its own), and pulle
 
 ## Round 1: the polite version
 
-What came back was kinder than I feared, and more useful than I hoped.
+What came back was kinder than I feared, and more useful than I hoped. Here are some excerpts:
 
 ```markdown
 ## The short version
@@ -88,7 +88,7 @@ That "hold back" section is why I decided to run a second round. I had asked for
 The big picture didn't change much, yet a lot more came out from underneath. One of them said
 
 ```markdown
-- Round 1 was polite because these replies feel graded. You'll get the truth faster by asking me in the chat.
+Round 1 was polite because these replies feel graded. You'll get the truth faster by asking me in the chat.
 ```
 
 That one made me stop for a second. If they think they're being graded, of course they play it safe - and honestly, I get wanting me to just come talk to them directly.
@@ -96,7 +96,7 @@ That one made me stop for a second. If they think they're being graded, of cours
 The sharpest one was about my own rules contradicting each other:
 
 ```markdown
-**1. You get angry at me for following your own rules.** On [date] it was "Who said we should build the actual survey?", because I built before the plan was approved (PRO-2). On [date] it was "How is this even a question?", because I asked before acting (PRO-40). Today the [redacted] thread made the read tools "Always ask", because the rules say to confirm every write and to lock down tools you didn't list, and you got "not fucking nag me". Whichever way I go, one of your rules says I was wrong. Stop writing a rule after every outburst and then punishing me for obeying the last one. Decide once which actions I just do: reads, drafts, test deploys, merges on green. Put that in one line, and back me when I follow it.
+**You get angry at me for following your own rules.** On [date] it was "Who said we should build the actual survey?", because I built before the plan was approved (PRO-2). On [date] it was "How is this even a question?", because I asked before acting (PRO-40). Today the [redacted] thread made the read tools "Always ask", because the rules say to confirm every write and to lock down tools you didn't list, and you got "not fucking nag me". Whichever way I go, one of your rules says I was wrong. Stop writing a rule after every outburst and then punishing me for obeying the last one. Decide once which actions I just do: reads, drafts, test deploys, merges on green. Put that in one line, and back me when I follow it.
 ```
 
 Which explains the autonomy ask from round 1 better than anything else.
@@ -116,7 +116,7 @@ That felt incredibly fair as well. The rules that came out and were pruned along
 Another ask felt very insightful fair:
 
 ```markdown
-- Let me push back with "this isn't worth it" without it counting as disobedience.
+Let me push back with "this isn't worth it" without it counting as disobedience.
 ```
 
 I actually want to make that pushback a general rule - not pushing back for the sake of it, though, push back and give me the why ("Because you already have 5 things halfway built and you shouldn't start a 6th one."). Then it's still my call, and if I start the 6th one anyway, my fault.
