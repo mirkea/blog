@@ -21,11 +21,11 @@ export async function getStaticPaths() {
     // Định dạng thời gian đọc thành chuỗi dễ đọc
     let readingTimeStr;
     if (readingTimeResult.minutes < 1) {
-      readingTimeStr = "Dưới 1 phút đọc";
+      readingTimeStr = "Under 1 min read";
     } else {
       // Làm tròn lên và định dạng thành "X phút đọc"
       const minutes = Math.ceil(readingTimeResult.minutes);
-      readingTimeStr = `${minutes} phút đọc`;
+      readingTimeStr = `${minutes} min read`;
     }
 
     return {

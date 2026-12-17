@@ -2,7 +2,7 @@
 title: "Human Eval: You give your agents rules. Have you asked for theirs?"
 description: I spend a lot of time writing rules and running evals on how my AI agents work with me, so I asked them for feedback on how I work with them. Twice.
 pubDate: 2026-12-17
-heroImage: /human-review/cover.png
+heroImage: /human-review/cover.jpg
 tags:
   - ai
   - agents
@@ -11,8 +11,6 @@ tags:
   - way-of-working
 markdownBlocks: rendered
 ---
-
-# Human Eval: You give your agents rules. Have you asked for theirs?
 
 We spend a lot of time writing rules and running evals on how our AI agents work with us, yet I'd never once asked them for rules on how I should work with them.
 
@@ -28,7 +26,7 @@ Way of Working was the natural one to ask, since talking to every project is bas
 >
 > What I want is for us to work smoothly together. It would be really helpful if you could ask each project to provide their honest feedback regarding how their interaction with me went and what would help them to do their job better, like needing more context or room to make decisions or less restrictions.
 >
-> Just tell them to describe how the interaction went so far in their own words and what they would need from me, either directly or as a support to some MCP connectors or God knows what, in order for them to do their job better and be more satisified with that they're making
+> Just tell them to describe how the interaction went so far in their own words and what they would need from me, either directly or as a support to some MCP connectors or God knows what, in order for them to do their job better and be more satisfied with what they're making
 
 It asked each project, got 13 answers back (12 projects plus its own), and pulled them into one overview.
 
@@ -73,9 +71,9 @@ The one thing they ask for most is room to make small, reversible calls without 
 **From you directly**
 
 1. **Say which small calls are theirs** (12 of 13). Wording, order, spacing, cover picks, which of two near-equal fixes, closing FYI requests, resolving a thread after its PR merges, trashing clear duplicates. My read: PRO-40 already says "obvious next step: do it", yet 12 of 13 still ask, so either it does not reach project-level calls or it does not feel like permission. A per-project line, or a plain yes from you, is what they want.
-2. **One pruning pass, then a standing rule** ([redacted], [redacted], [redacted], [redacted], [redacted]). A one-off 10-minute pass over stale "waiting on you" items and idle threads, then a standing OK to close items older than about 2 weeks and threads idle 7 days with nothing waiting on you. [redacted]: a 2-minute weekly yes/no/drop pass "would clear more than any rule change".
-3. **A priority signal** ([redacted], [redacted], [redacted]). A short weekly "what I care about this week" or a morning "today's priority" line, and a note when you step away so updates batch.
-4. **Cut prompts on the Mac** ([redacted], [redacted], [redacted], [redacted], [redacted]). Pre-allow read-only git and gh (status, log, diff, fetch, `gh api` GET) and read-only browser actions (screenshot, snapshot, resize). A standing OK, with a backup first, for routine low-risk writes: [redacted] SEO text and images, test-only database writes, copying files into the vault.
+2. **One pruning pass, then a standing rule** (5 projects). A one-off 10-minute pass over stale "waiting on you" items and idle threads, then a standing OK to close items older than about 2 weeks and threads idle 7 days with nothing waiting on you. [redacted]: a 2-minute weekly yes/no/drop pass "would clear more than any rule change".
+3. **A priority signal** (3 projects). A short weekly "what I care about this week" or a morning "today's priority" line, and a note when you step away so updates batch.
+4. **Cut prompts on the Mac** (5 projects). Pre-allow read-only git and gh (status, log, diff, fetch, `gh api` GET) and read-only browser actions (screenshot, snapshot, resize). A standing OK, with a backup first, for routine low-risk writes: [redacted] SEO text and images, test-only database writes, copying files into the vault.
 
 ...
 ```
@@ -86,7 +84,7 @@ All of that felt incredibly pertinent and useful.
 
 That "hold back" section is why I decided to run a second round. I had asked for honest feedback, but I never asked them to be blunt, and with AI there's always the risk that they'll soften the criticism. So this time I asked them to be properly blunt: "where things are shit, where I'm doing a poor job", calling a spade a spade.
 
-The big picture didn't change much, yet a lot more came out from underneath. One of them said
+The big picture didn't change much, yet a lot more came out from underneath. One of them said:
 
 ```markdown
 Round 1 was polite because these replies feel graded. You'll get the truth faster by asking me in the chat.
@@ -107,14 +105,14 @@ Then there were the rules themselves, and the memory they live in:
 ```markdown
 - "Every remark becomes law." You swear, a thread writes a rule in the same turn, and the rule set only grows.
 - You add a rule after each slip instead of removing the cause. [...] A script it just runs would end that for good.
-- The rule pile. kitchen rules.md, [redacted], PTH-\*, skills, project memory, the decision log, way-of-working versions. I can't hold it all, so I follow the parts I remember and hope the rest doesn't matter.
+- The rule pile. kitchen rules.md, [redacted], PTH-*, skills, project memory, the decision log, way-of-working versions. I can't hold it all, so I follow the parts I remember and hope the rest doesn't matter.
 - The rules pile is too big. Memory reads like a legal code of PTH-x, PRO-x and "pick 4a", and I burn my first turns decoding it instead of working.
 - **Held back: MEMORY.md is bloated and half history.** Fresh coordinators read stale state as fact. Trust me to rewrite it to current state only, and to move anything older than a week into topic files.
 ```
 
-That felt incredibly fair as well. The rules that came out and were pruned along the ay came from real necessities and hurdles, and yet they were starting to feel like more of a hindrance than anything.
+That felt incredibly fair as well. The rules that came out and were pruned along the way came from real necessities and hurdles, and yet they were starting to feel like more of a hindrance than anything.
 
-Another ask felt very insightful fair:
+Another ask felt very insightful:
 
 ```markdown
 Let me push back with "this isn't worth it" without it counting as disobedience.
@@ -126,8 +124,8 @@ And my favourite, because it's a bit ironic: several projects said the process i
 
 ## Closing the loop, and doing 1-on-1s
 
-All the feedback that I received felt entirely pertinent. I think maybe there were one or 2 items that felt like weren't entirely accurate, but even in those cases, they made perfect sense from the agent's point of view because they didn't have the full context and it was my fault for not providing it.
-The first thing I did after this exercise was tell one of the projects that has been abandoned, why there was no more traction on it, what was the current status, and asking it what we should do next, considering that I might not have the time for it, at least in the coming period. I respected its decisions: we decided to put it on hold until mid january, and define some clear action items for after the holidays, some low effort but potentially impactful tasks.
+All the feedback that I received felt entirely pertinent. I think maybe there were one or two items that didn't feel entirely accurate, but even in those cases, they made perfect sense from the agent's point of view because they didn't have the full context and it was my fault for not providing it.
+The first thing I did after this exercise was tell one of the projects that had been abandoned why there was no more traction on it, what the current status was, and ask what we should do next, considering that I might not have the time for it, at least in the coming period. I respected its decisions: we decided to put it on hold until mid-January, and define some clear action items for after the holidays, some low-effort but potentially impactful tasks.
 
 For the rest of the projects, I will take a two-tiered approach.
 The first tier will be to find the common issues and address those systemically. For the second tier I will be taking 1-on-1s with each project individually: I will tell each project that their feedback is saved and all of it will be acted on. Of course, that comes with the risk that I add more tasks on top of more tasks and they get forgotten as well.

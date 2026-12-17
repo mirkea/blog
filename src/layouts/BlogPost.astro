@@ -1,4 +1,6 @@
 ---
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import Layout from "./Layout.astro";
 import FormattedDate from "../components/FormattedDate.astro";
 import ShareButtons from "../components/ShareButtons.astro";
@@ -24,13 +26,19 @@ const {
   tags = [],
 } = Astro.props;
 
-// Fix for the canonicalURL creation
-let canonicalURL;
+// Public site, not Astro.site: local builds use localhost and previews use a host
+// scrapers will never fetch. Share links and OG tags must stay on the real domain.
+const SITE_ORIGIN = "https://mirkea.com";
+
+let canonicalURL: URL;
 try {
-  canonicalURL = new URL(Astro.url.pathname, Astro.site || "https://example.com");
+  const pathname = Astro.url.pathname.endsWith("/")
+    ? Astro.url.pathname
+    : `${Astro.url.pathname}/`;
+  canonicalURL = new URL(pathname, SITE_ORIGIN);
 } catch (error) {
   console.error("Error creating canonical URL:", error);
-  canonicalURL = new URL("https://example.com");
+  canonicalURL = new URL(`${SITE_ORIGIN}/`);
 }
 
 // Comments (Cusdis) are hidden: nobody used them. Set to true to bring them back.
@@ -38,38 +46,67 @@ const showComments = false;
 
 const slug = Astro.url.pathname.split("/").filter(Boolean).pop() || ""; // Ensure slug is a string
 
-// Xử lý heroImage an toàn hơn - hỗ trợ cả URL tuyệt đối và đường dẫn tương đối
-let heroImageUrl = null;
+// The page image stays root-relative so it loads on any host. OG/Twitter need
+// an absolute https://mirkea.com URL, and the file must stay under 1 MB.
+let heroImageSrc: string | null = null;
+let ogImage: string | null = null;
 if (heroImage) {
-  try {
-    // Kiểm tra nếu là URL đầy đủ
-    if (heroImage.startsWith("http")) {
-      heroImageUrl = heroImage;
-    }
-    // Kiểm tra nếu là đường dẫn tương đối
-    else if (heroImage.startsWith("/")) {
-      // Nếu Astro.site tồn tại, sử dụng nó làm cơ sở
-      if (Astro.site) {
-        heroImageUrl = new URL(heroImage, Astro.site).toString();
-      }
-      // Nếu không, sử dụng đường dẫn tương đối như đã cung cấp
-      else {
-        heroImageUrl = heroImage;
-      }
-    }
-    // Trường hợp khác
-    else {
-      heroImageUrl = heroImage;
-    }
-  } catch (error) {
-    console.error(`Error processing heroImage: ${heroImage}`, error);
-    // Sử dụng đường dẫn gốc nếu có lỗi
-    heroImageUrl = heroImage;
+  const absolute = heroImage.startsWith("http://") || heroImage.startsWith("https://");
+  if (absolute) {
+    heroImageSrc = heroImage;
+    ogImage = heroImage;
+  } else {
+    const path = heroImage.startsWith("/") ? heroImage : `/${heroImage}`;
+    heroImageSrc = path;
+    ogImage = new URL(path, SITE_ORIGIN).toString();
   }
 }
+
+function publicImageSize(src: string | null): { width: number; height: number } | null {
+  if (!src || src.startsWith("http://") || src.startsWith("https://")) return null;
+  const file = join(process.cwd(), "public", src.replace(/^\//, ""));
+  if (!existsSync(file)) return null;
+  const buf = readFileSync(file);
+  if (buf.length > 24 && buf[0] === 0x89 && buf.toString("ascii", 1, 4) === "PNG") {
+    return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+  }
+  if (buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < buf.length) {
+      if (buf[i] !== 0xff) break;
+      const marker = buf[i + 1];
+      if (marker === 0xd8 || marker === 0xd9) {
+        i += 2;
+        continue;
+      }
+      const len = buf.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xc3) {
+        return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+      }
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+
+const heroSize = publicImageSize(heroImageSrc);
+const og = ogImage
+  ? {
+      url: canonicalURL.toString(),
+      title,
+      description,
+      image: ogImage,
+      imageAlt: title,
+      locale: "en_US",
+      type: "article" as const,
+      ...(heroSize
+        ? { imageWidth: heroSize.width, imageHeight: heroSize.height }
+        : {}),
+    }
+  : undefined;
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} og={og}>
   <article class="mx-auto max-w-4xl">
     <header class="mb-10">
       <p class="caption">
@@ -81,9 +118,16 @@ if (heroImage) {
     </header>
 
     {
-      heroImage && (
+      heroImageSrc && (
         <div class="mb-10 aspect-[16/9] w-full overflow-hidden rounded-card bg-surface">
-          <img src={heroImageUrl} alt={title} class="h-full w-full object-cover" loading="eager" />
+          <img
+            src={heroImageSrc}
+            alt={title}
+            width={heroSize?.width}
+            height={heroSize?.height}
+            class="h-full w-full object-cover"
+            loading="eager"
+          />
         </div>
       )
     }
