@@ -8,6 +8,7 @@ tags:
   - claude
   - building-in-public
   - way-of-working
+markdownBlocks: rendered
 ---
 
 # Human Eval: You give your agents rules. Have you asked for theirs?
