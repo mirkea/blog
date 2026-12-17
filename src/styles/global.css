@@ -50,7 +50,6 @@
     --color-inline-code: var(--ink);
 
     /* ─── Blockquote / prose accents ─────────────────────────────── */
-    --color-blockquote-border: var(--ink);
     --color-strong: var(--ink);
 
     /* ─── Syntax token colours ───────────────────────────────────── */
