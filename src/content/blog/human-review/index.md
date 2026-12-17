@@ -83,7 +83,7 @@ All of that felt incredibly pertinent and useful.
 
 ## Round 2: calling a spade a spade
 
-That "hold back" section is why I decided to run a second round. I had asked for honest feedback, but I never asked them to be blunt, and with AI there's always the risk that they'll soften the criticism. So this time I asked them to be properly blunt: where things are shit, where I'm doing a poor job, calling a spade a spade.
+That "hold back" section is why I decided to run a second round. I had asked for honest feedback, but I never asked them to be blunt, and with AI there's always the risk that they'll soften the criticism. So this time I asked them to be properly blunt: "where things are shit, where I'm doing a poor job", calling a spade a spade.
 
 The big picture didn't change much, yet a lot more came out from underneath. One of them said
 
