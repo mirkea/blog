@@ -179,11 +179,11 @@ article .heading-visible {
 }
 
 /* Quoted markdown blocks rendered as formatted text (markdownBlocks: rendered
-   or ```markdown rendered). Compact document scale inside a subtle framed card. */
+   or ```markdown rendered). Compact document scale inside a borderless grey card. */
 .markdown-content .md-quote {
   @apply my-7 px-6 py-5;
   background-color: var(--surface);
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--radius-tile);
   font-size: 0.9375rem;
   line-height: 1.65;
