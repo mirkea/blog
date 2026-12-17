@@ -1,5 +1,5 @@
 ---
-title: "Human Review: You give your agents rules. Have you asked for theirs?"
+title: "Human Eval: You give your agents rules. Have you asked for theirs?"
 description: I keep asking my agents to do things for me, but I never asked what I could do for them. So I did, twice, and the second time I asked them to be blunt.
 pubDate: 2026-12-17
 heroImage: /human-review/cover.png
@@ -37,7 +37,7 @@ It asked each project, got 13 answers back (12 projects plus its own), and pulle
 
 ### What works (their words, grouped)
 
-> Corrections that are concrete and say why. They apply beyond the one case; "How is this even a question?" became PRO-40 and changed every thread (Pulse). Code11 values that you reject drafts and say what you meant instead of picking a letter.
+> Corrections that are concrete and say why. They apply beyond the one case; "How is this even a question?" became PRO-40 and changed every thread ([REDACTED]). [REDACTED] values that you reject drafts and say what you meant instead of picking a letter.
 >
 > Clear taste, firm verdicts. Bad directions die early ("over-engineering", "not another project"), and decisions stick once said.
 >
@@ -47,19 +47,19 @@ It asked each project, got 13 answers back (12 projects plus its own), and pulle
 
 ### Where time goes
 
-> Connectors that drop or are missing (10 of 13). MiStuff [my custom made work OS] and other connectors disconnect between wakes, and running threads do not get them back after a reconnect.
+> Connectors that drop or are missing (10 of 13). [REDACTED] and other connectors disconnect between wakes, and running threads do not get them back after a reconnect.
 >
 > Permission prompts and steps only you can run (9 of 13). Remote Control Bash prompts stop [REDACTED] threads several times a day, even for read-only git and gh. One [REDACTED] screenshot task raised 4 browser prompts. A [REDACTED] run waited about 50 minutes on one approval; a [REDACTED] "deploy main" waited from 09.Dec 00:14 to 10.Dec 08:58.
 >
-> Fresh coordinators and heavy memory (9 of 13). Coordinators are recycled often and rebuild from memory. MEMORY.md is long and mixes current state with history (MiStuff, [REDACTED], MiChat, Way of working). Pulse counts about 41K characters of instructions loaded before its own 35K of rules and decisions, and one client repo's CLAUDE.md contradicts a [REDACTED] rule, so every session re-solves it
+> Fresh coordinators and heavy memory (9 of 13). Coordinators are recycled often and rebuild from memory. MEMORY.md is long and mixes current state with history ([REDACTED], [REDACTED], [REDACTED], Way of working). [REDACTED] counts about 41K characters of instructions loaded before its own 35K of rules and decisions, and one client repo's CLAUDE.md contradicts a [REDACTED] rule, so every session re-solves it
 
 ### What they hold back on
 
-> Pushing back on process ([REDACTED]): it thought the double tracking in Linear and MiStuff costs more than it gives, but never said so because it felt like your call. It notes PRO-35 says it should have.
+> Pushing back on process ([REDACTED]): it thought the double tracking in Linear and [REDACTED] costs more than it gives, but never said so because it felt like your call. It notes PRO-35 says it should have.
 >
-> How much to ask (MiChat, Code11): unsure whether you want to be asked about small defaults.
-> Prompts while you are away (Health, Career): they do not raise permission prompts in your absence, so things like a new device folder stay unapproved.
-> Bot asks for business figures (AcoMag): held back on a Grok bot request for revenue and margins with no clear OK from you.
+> How much to ask ([REDACTED], [REDACTED]): unsure whether you want to be asked about small defaults.
+> Prompts while you are away ([REDACTED], [REDACTED]): they do not raise permission prompts in your absence, so things like a new device folder stay unapproved.
+> Bot asks for business figures ([REDACTED]): held back on a Grok bot request for [REDACTED] with no clear OK from you.
 
 Still, the plumbing friction wasn't the interesting part to me. Two things stood out right away.
 
@@ -101,4 +101,4 @@ After that, I'm going into each individual project thread for a 1-on-1 about the
 
 In the meantime, I already went through the older projects and gave them the actual context of where things stand. The ones with nothing left to do got archived, and for the rest I left it up to them: here's the situation, you decide what you want to do going forward.
 
-It felt like the only fair way to handle it. If you haven't run a Human Review with your agents yet, I'd genuinely recommend trying it - the results might make both your work and theirs a lot smoother.
+It felt like the only fair way to handle it. If you haven't run a Human Eval with your agents yet, I'd genuinely recommend trying it - the results might make both your work and theirs a lot smoother.
