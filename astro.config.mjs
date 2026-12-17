@@ -26,6 +26,11 @@ const getSiteURL = () => {
 export default defineConfig({
 	site: getSiteURL(),
 	base: "/",
+	markdown: {
+		shikiConfig: {
+			wrap: true,
+		},
+	},
 	integrations: [react(), mdx(), sitemap({ filter: (page) => !/\/(ui|portofoliu|en\/portfolio)\/?$/.test(page) })],
 	vite: {
 		plugins: [tailwindcss()],
