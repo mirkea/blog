@@ -2,6 +2,7 @@
 title: "Human Eval: You give your agents rules. Have you asked for theirs?"
 description: I spend a lot of time writing rules and running evals on how my AI agents work with me, so I asked them for feedback on how I work with them. Twice.
 pubDate: 2026-12-17
+heroImage: /human-review/cover.png
 tags:
   - ai
   - agents
