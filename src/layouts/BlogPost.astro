@@ -484,27 +484,8 @@ if (heroImage) {
       });
     }
 
-    // Enhance blockquotes with icons
-    function enhanceBlockquotes() {
-      const blockquotes = document.querySelectorAll(".markdown-content blockquote");
-
-      blockquotes.forEach((blockquote) => {
-        if (blockquote.classList.contains("enhanced-quote")) return;
-
-        blockquote.classList.add("enhanced-quote");
-
-        // Add quote icon
-        const icon = document.createElement("div");
-        icon.className = "quote-icon";
-        icon.innerHTML = iconHtml("quote");
-
-        blockquote.insertBefore(icon, blockquote.firstChild);
-      });
-    }
-
     // Run all enhancements
     enhanceCodeBlocks();
-    enhanceBlockquotes();
 
     // Clean up observers when navigating away
     document.addEventListener("spa-navigation-start", () => {
