@@ -325,8 +325,11 @@ article .heading-visible {
 }
 
 /* Images */
+/* Hairline border instead of a shadow, so a white screenshot keeps its top
+   edge against the page (his call 17.Dec.2026). */
 .markdown-content img {
-  @apply my-6 h-auto max-w-full cursor-zoom-in rounded-lg shadow-md;
+  @apply my-6 h-auto max-w-full cursor-zoom-in rounded-lg border;
+  border-color: var(--line);
 }
 
 /* Mobile image wrapper: cap the display size of an image */
@@ -547,12 +550,13 @@ article .heading-visible {
 }
 
 .markdown-content .image-gallery-swiper .image-gallery-thumb-button {
-  @apply flex aspect-4/3 w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-lg border-0 p-0 shadow-md;
+  @apply flex aspect-4/3 w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-lg border p-0;
+  border-color: var(--line);
   background-color: rgb(var(--color-bg-surface));
 }
 
 .markdown-content .image-gallery-swiper img {
-  @apply m-0 h-full w-full rounded-none object-contain shadow-none;
+  @apply m-0 h-full w-full rounded-none border-0 object-contain shadow-none;
 }
 
 .markdown-content .image-gallery-caption {
