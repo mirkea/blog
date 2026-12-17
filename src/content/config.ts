@@ -13,6 +13,8 @@ const blogCollection = defineCollection({
     draft: z.boolean().optional(),
     // Thêm readingTime vào schema nhưng đặt là optional
     readingTime: z.string().optional(),
+    // Post-level default for ```markdown blocks: raw text (default) or formatted card
+    markdownBlocks: z.enum(["raw", "rendered", "text", "formatted"]).optional(),
   }),
 });
 

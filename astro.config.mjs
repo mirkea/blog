@@ -3,6 +3,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
+import remarkQuotedMarkdown from "./src/lib/remark-quoted-markdown.mjs";
 
 // Determine site URL based on environment
 const getSiteURL = () => {
@@ -27,6 +28,7 @@ export default defineConfig({
 	site: getSiteURL(),
 	base: "/",
 	markdown: {
+		remarkPlugins: [remarkQuotedMarkdown],
 		shikiConfig: {
 			wrap: true,
 		},
